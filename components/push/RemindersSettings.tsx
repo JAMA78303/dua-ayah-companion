@@ -2,73 +2,22 @@
 
 import { useEffect, useState } from "react";
 
-const PREFS_KEY = "dua-app:reminders";
-const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
-
-interface ReminderPrefs {
-  morning: boolean;
-  evening: boolean;
-  timezone: string;
-}
+import {
+  deviceTimezone,
+  readPrefs,
+  saveSubscription,
+  subscribeDevice,
+  unavailableMessage,
+  writePrefs,
+  type ReminderPrefs,
+} from "@/lib/push/client";
 
 type ReminderState =
   | { status: "checking" }
   | { status: "unavailable"; message: string }
   | { status: "blocked" }
-  | { status: "off" }
+  | { status: "off"; subscription: PushSubscription | null }
   | { status: "on"; subscription: PushSubscription; prefs: ReminderPrefs };
-
-function readPrefs(): ReminderPrefs | null {
-  try {
-    const raw = window.localStorage.getItem(PREFS_KEY);
-    return raw ? (JSON.parse(raw) as ReminderPrefs) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writePrefs(prefs: ReminderPrefs | null) {
-  try {
-    if (prefs) window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
-    else window.localStorage.removeItem(PREFS_KEY);
-  } catch {
-    // Private mode: the toggles still work, they just won't be remembered here.
-  }
-}
-
-function deviceTimezone(): string {
-  return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-}
-
-function base64UrlToBytes(value: string): Uint8Array<ArrayBuffer> {
-  const base64 = (value + "=".repeat((4 - (value.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/");
-  const raw = window.atob(base64);
-  const bytes = new Uint8Array(new ArrayBuffer(raw.length));
-  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
-  return bytes;
-}
-
-async function saveSubscription(subscription: PushSubscription, prefs: ReminderPrefs) {
-  const response = await fetch("/api/push/subscribe", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ subscription: subscription.toJSON(), ...prefs }),
-  });
-  if (!response.ok) throw new Error("save failed");
-}
-
-function unavailableMessage(): string | null {
-  const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  const standalone = (navigator as Navigator & { standalone?: boolean }).standalone === true;
-  if (iOS && !standalone) {
-    return "On iPhone, add the app to your Home Screen first (Share → Add to Home Screen), then turn reminders on from there.";
-  }
-  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
-    return "This browser doesn't support notifications.";
-  }
-  if (!VAPID_PUBLIC_KEY) return "Reminders aren't set up on this server yet.";
-  return null;
-}
 
 export function RemindersSettings() {
   const [state, setState] = useState<ReminderState>({ status: "checking" });
@@ -93,9 +42,11 @@ export function RemindersSettings() {
       }
       if (Notification.permission === "denied") return set({ status: "blocked" });
       const subscription = await registration.pushManager.getSubscription();
-      if (!subscription) return set({ status: "off" });
+      if (!subscription) return set({ status: "off", subscription: null });
 
       const stored = readPrefs();
+      // Kept subscribed for dua reminders, with both adhkar reminders off.
+      if (stored && !stored.morning && !stored.evening) return set({ status: "off", subscription });
       const prefs = { morning: stored?.morning ?? true, evening: stored?.evening ?? true, timezone: deviceTimezone() };
       // Travelled to a new timezone (or first run on this device): keep the server in step.
       if (!stored || stored.timezone !== prefs.timezone) {
@@ -118,18 +69,11 @@ export function RemindersSettings() {
     setBusy(true);
     setError(null);
     try {
-      const permission = await Notification.requestPermission();
-      if (permission !== "granted") {
-        setState(permission === "denied" ? { status: "blocked" } : { status: "off" });
+      const subscription = await subscribeDevice();
+      if (subscription === "denied" || subscription === "dismissed") {
+        setState(subscription === "denied" ? { status: "blocked" } : { status: "off", subscription: null });
         return;
       }
-      const registration = await navigator.serviceWorker.ready;
-      const subscription =
-        (await registration.pushManager.getSubscription()) ??
-        (await registration.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: base64UrlToBytes(VAPID_PUBLIC_KEY),
-        }));
       const prefs = { morning: true, evening: true, timezone: deviceTimezone() };
       await saveSubscription(subscription, prefs);
       writePrefs(prefs);
@@ -141,35 +85,16 @@ export function RemindersSettings() {
     }
   }
 
-  async function turnOff(subscription: PushSubscription) {
-    setBusy(true);
-    setError(null);
-    try {
-      await fetch("/api/push/subscribe", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ endpoint: subscription.endpoint }),
-      });
-      await subscription.unsubscribe();
-      writePrefs(null);
-      setState({ status: "off" });
-    } catch {
-      setError("Couldn't turn reminders off. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function toggle(kind: "morning" | "evening") {
     if (state.status !== "on") return;
     const prefs = { ...state.prefs, [kind]: !state.prefs[kind], timezone: deviceTimezone() };
-    if (!prefs.morning && !prefs.evening) return turnOff(state.subscription);
     setBusy(true);
     setError(null);
     try {
+      // Both off: stay subscribed (dua reminders still use this device), just without adhkar.
       await saveSubscription(state.subscription, prefs);
       writePrefs(prefs);
-      setState({ ...state, prefs });
+      setState(prefs.morning || prefs.evening ? { ...state, prefs } : { status: "off", subscription: state.subscription });
     } catch {
       setError("Couldn't save that change. Please try again.");
     } finally {
@@ -203,7 +128,7 @@ export function RemindersSettings() {
         </div>
       ) : (
         <>
-          <p className="text-xs text-[var(--text-secondary)]">Sent at your local time. Untick both to stop reminders.</p>
+          <p className="text-xs text-[var(--text-secondary)]">Sent at your local time. Untick both to stop them.</p>
           {(
             [
               ["morning", "Morning adhkar", "from 7am"],

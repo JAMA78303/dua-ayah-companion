@@ -25,8 +25,8 @@ export function isValidTimezone(timezone: string): boolean {
   }
 }
 
-/** Local calendar date ("YYYY-MM-DD") and hour (0-23) in a timezone. */
-export function localClock(timezone: string, now: Date): { date: string; hour: number } {
+/** Local calendar date ("YYYY-MM-DD"), hour (0-23) and weekday (0 = Sunday) in a timezone. */
+export function localClock(timezone: string, now: Date): { date: string; hour: number; weekday: number } {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat("en-CA", {
       timeZone: timezone,
@@ -35,11 +35,13 @@ export function localClock(timezone: string, now: Date): { date: string; hour: n
       day: "2-digit",
       hour: "2-digit",
       hourCycle: "h23",
+      weekday: "short",
     })
       .formatToParts(now)
       .map((part) => [part.type, part.value]),
   );
-  return { date: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
+  const weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday ?? "");
+  return { date: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour), weekday };
 }
 
 /** Which reminders a subscription should get right now (each at most once per local day). */
@@ -77,5 +79,40 @@ export function reminderMessage(kind: ReminderKind, localDate: string): Reminder
     body: `Start your day with remembrance. Today's Name: ${name.transliteration}, ${name.meaning}.`,
     url: "/adhkar?time=morning",
     tag: "adhkar-morning",
+  };
+}
+
+/** When a personal dua's reminder goes out, in local hours (Friday: the afternoon before Maghrib). */
+export const DUA_REMINDER_WINDOWS = {
+  morning: { from: 8, until: 12 },
+  evening: { from: 20, until: 24 },
+  friday: { from: 15, until: 19 },
+} as const;
+
+export type DuaReminder = keyof typeof DUA_REMINDER_WINDOWS;
+
+export function isDuaReminder(value: unknown): value is DuaReminder {
+  return typeof value === "string" && Object.hasOwn(DUA_REMINDER_WINDOWS, value);
+}
+
+/** Whether a personal dua's reminder is due now (at most once per local day; Friday only on Fridays). */
+export function duaReminderDue(remind: DuaReminder, lastReminded: string | null, timezone: string, now: Date): boolean {
+  if (!isValidTimezone(timezone)) return false;
+  const { date, hour, weekday } = localClock(timezone, now);
+  if (remind === "friday" && weekday !== 5) return false;
+  const window = DUA_REMINDER_WINDOWS[remind];
+  return hour >= window.from && hour < window.until && lastReminded !== date;
+}
+
+/** One notification for however many of the user's duas are due. It never includes what they asked for. */
+export function duaReminderMessage(count: number, friday: boolean): ReminderMessage {
+  return {
+    title: friday ? "Friday: an hour of answered dua" : "Your duas",
+    body:
+      count === 1
+        ? "A moment to return to what you asked Allah for."
+        : `A moment to return to the ${count} things you asked Allah for.`,
+    url: "/my-duas",
+    tag: "personal-duas",
   };
 }

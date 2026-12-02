@@ -25,11 +25,15 @@ import {
   getContinuousPlayEnabled,
   setContinuousPlayEnabled,
 } from "@/lib/quranFoundation/continuousPlayPreference";
+import { saveLastRead } from "@/lib/quran/lastRead";
 import { getSurahName } from "@/lib/quran/surahNames";
 import { cyclePlaybackSpeed, readPlaybackSpeed } from "@/lib/audio/playbackSpeed";
 import { usePlaybackTicker } from "@/lib/audio/usePlaybackTicker";
 
 const BISMILLAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
+
+/** Verses per page from /api/quran/[surah]/verses. */
+const VERSES_PER_PAGE = 50;
 
 /** Gap allowed between one ayah's end and the next one's start for playback to simply carry on. */
 const CONTIGUOUS_MS = 1500;
@@ -37,11 +41,13 @@ const CONTIGUOUS_MS = 1500;
 interface QuranSurahReaderProps {
   surahNumber: number;
   chapterMeta: QfChapter | null;
+  /** Open the surah at this ayah (from "Continue reading"). */
+  startAyah?: number | null;
 }
 
 const ayahNumberOf = (verseKey: string) => Number(verseKey.split(":")[1]);
 
-export function QuranSurahReader({ surahNumber, chapterMeta }: QuranSurahReaderProps) {
+export function QuranSurahReader({ surahNumber, chapterMeta, startAyah = null }: QuranSurahReaderProps) {
   const { reciterId, reciterName } = useReciter();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   /** The file the element has loaded (its src may carry a #t= fragment). */
@@ -316,6 +322,9 @@ export function QuranSurahReader({ surahNumber, chapterMeta }: QuranSurahReaderP
       setClips({});
       try {
         await loadPage(1, false);
+        // Continuing from further in: load the pages up to that ayah too.
+        const lastPage = startAyah ? Math.ceil(startAyah / VERSES_PER_PAGE) : 1;
+        for (let p = 2; p <= lastPage && !cancelled; p++) await loadPage(p, true);
       } catch {
         if (!cancelled) setError("This surah could not be loaded right now.");
       } finally {
@@ -325,7 +334,7 @@ export function QuranSurahReader({ surahNumber, chapterMeta }: QuranSurahReaderP
     return () => {
       cancelled = true;
     };
-  }, [surahNumber, loadPage]);
+  }, [surahNumber, loadPage, startAyah]);
 
   useEffect(() => {
     let cancelled = false;
@@ -339,6 +348,41 @@ export function QuranSurahReader({ surahNumber, chapterMeta }: QuranSurahReaderP
       cancelled = true;
     };
   }, [reciterId, loadAudio]);
+
+  // Continue reading: bring the ayah into view once its page is on screen.
+  const resumedRef = useRef(false);
+  useEffect(() => {
+    if (loading || resumedRef.current || !startAyah) return;
+    const el = document.getElementById(`verse-${surahNumber}-${startAyah}`);
+    if (!el) return;
+    resumedRef.current = true;
+    el.scrollIntoView({ block: "start" });
+  }, [loading, verses, startAyah, surahNumber]);
+
+  // Remember the first ayah in view, so the Qur'an list can offer to continue from it.
+  useEffect(() => {
+    if (loading) return;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const top = document.querySelector("header.sticky")?.getBoundingClientRect().bottom ?? 0;
+        for (const verse of versesRef.current) {
+          const el = document.getElementById(`verse-${verse.verseKey.replace(":", "-")}`);
+          if (el && el.getBoundingClientRect().bottom > top + 24) {
+            saveLastRead(surahNumber, ayahNumberOf(verse.verseKey));
+            return;
+          }
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [loading, surahNumber]);
 
   async function loadMore() {
     if (!hasMore || loadingMore) return;

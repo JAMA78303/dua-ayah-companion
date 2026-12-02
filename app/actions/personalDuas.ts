@@ -1,5 +1,6 @@
 "use server";
 
+import { isDuaReminder, type DuaReminder } from "@/lib/push/reminders";
 import { createClient } from "@/lib/supabase/server";
 import { isUuid } from "@/lib/uuid";
 
@@ -50,4 +51,10 @@ export async function deletePersonalDua(id: string): Promise<Result> {
   if (!user) return { ok: false, error: "Sign in to keep your duas" };
   const { error } = await supabase.from("personal_duas").delete().eq("id", id);
   return error ? { ok: false, error: "Couldn't delete your dua. Try again." } : { ok: true };
+}
+
+/** Remind me about this dua every morning, every evening or on Fridays (null turns it off). */
+export async function setDuaReminder(id: string, remind: DuaReminder | null): Promise<Result> {
+  if (remind !== null && !isDuaReminder(remind)) return { ok: false, error: "Unknown reminder" };
+  return updateDua(id, { remind, last_reminded: null });
 }

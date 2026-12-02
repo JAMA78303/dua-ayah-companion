@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default async function MyDuasPage() {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("personal_duas")
-    .select("id, text, answered_at, answered_note, created_at")
-    .order("created_at", { ascending: false });
+  const query = (columns: string) => supabase.from("personal_duas").select(columns).order("created_at", { ascending: false });
+  let { data, error } = await query("id, text, answered_at, answered_note, created_at, remind");
+  // Before migration 027 there's no reminder column: still show the list.
+  if (error) ({ data, error } = await query("id, text, answered_at, answered_note, created_at"));
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 md:px-8">
@@ -26,7 +26,7 @@ export default async function MyDuasPage() {
       {error ? (
         <p className="text-sm text-[var(--text-secondary)]">Your duas couldn&apos;t be loaded right now.</p>
       ) : (
-        <MyDuasView duas={(data ?? []) as PersonalDua[]} />
+        <MyDuasView duas={(data ?? []) as unknown as PersonalDua[]} />
       )}
     </main>
   );
