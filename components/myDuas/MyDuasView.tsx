@@ -1,9 +1,12 @@
 "use client";
 
+import { Bell, BellOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
-import { addPersonalDua, deletePersonalDua, markDuaAnswered, reopenDua } from "@/app/actions/personalDuas";
+import { addPersonalDua, deletePersonalDua, markDuaAnswered, reopenDua, setDuaReminder } from "@/app/actions/personalDuas";
+import { ensureDuaReminderDevice } from "@/lib/push/client";
+import type { DuaReminder } from "@/lib/push/reminders";
 
 export interface PersonalDua {
   id: string;
@@ -11,7 +14,14 @@ export interface PersonalDua {
   answered_at: string | null;
   answered_note: string | null;
   created_at: string;
+  remind?: DuaReminder | null;
 }
+
+const REMINDER_OPTIONS: { value: DuaReminder; label: string; hint: string }[] = [
+  { value: "morning", label: "Mornings", hint: "every morning" },
+  { value: "evening", label: "Evenings", hint: "every evening" },
+  { value: "friday", label: "Fridays", hint: "Friday afternoons, before Maghrib" },
+];
 
 const dateLabel = (iso: string) => new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso));
 
@@ -24,6 +34,26 @@ function DuaItem({ dua }: { dua: PersonalDua }) {
   const [answering, setAnswering] = useState(false);
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [choosingReminder, setChoosingReminder] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const reminder = REMINDER_OPTIONS.find((option) => option.value === dua.remind);
+
+  function chooseReminder(value: DuaReminder | null) {
+    setError(null);
+    setNotice(null);
+    startTransition(async () => {
+      // Ask for notification permission first, while the tap still counts as the user's gesture.
+      const device = value ? await ensureDuaReminderDevice() : null;
+      const result = await setDuaReminder(dua.id, value);
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setChoosingReminder(false);
+      if (device && !device.ok) setNotice(`Reminder saved, but this device won't show it: ${device.error}`);
+      router.refresh();
+    });
+  }
 
   function run(action: () => Promise<{ ok: true } | { ok: false; error: string }>) {
     setError(null);
@@ -69,6 +99,18 @@ function DuaItem({ dua }: { dua: PersonalDua }) {
         </div>
       ) : (
         <div className="flex flex-wrap gap-2">
+          {!dua.answered_at && dua.remind !== undefined ? (
+            <button
+              type="button"
+              disabled={pending}
+              aria-expanded={choosingReminder}
+              onClick={() => setChoosingReminder((open) => !open)}
+              className={`${buttonClass} inline-flex items-center gap-1.5 ${reminder ? "border-[var(--accent-primary)] text-[var(--accent-primary)]" : ""}`}
+            >
+              <Bell className="size-3.5" strokeWidth={1.8} aria-hidden />
+              {reminder ? `Reminder: ${reminder.label}` : "Remind me"}
+            </button>
+          ) : null}
           {dua.answered_at ? (
             <button type="button" disabled={pending} onClick={() => run(() => reopenDua(dua.id))} className={buttonClass}>
               Move back to asking
@@ -90,6 +132,44 @@ function DuaItem({ dua }: { dua: PersonalDua }) {
           </button>
         </div>
       )}
+      {choosingReminder ? (
+        <div className="space-y-2 rounded-[14px] bg-[var(--bg-subtle)] p-3">
+          <p className="text-xs text-[var(--text-secondary)]">
+            A gentle nudge on your devices with notifications on. It never shows what you wrote.
+          </p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Remind me">
+            {REMINDER_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                disabled={pending}
+                aria-pressed={dua.remind === option.value}
+                title={option.hint}
+                onClick={() => chooseReminder(option.value)}
+                className={`rounded-full border px-3 py-1.5 text-xs font-bold transition disabled:opacity-50 ${
+                  dua.remind === option.value
+                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--on-accent-text)]"
+                    : "border-[var(--border)] bg-[var(--card-bg)] text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+            {dua.remind ? (
+              <button
+                type="button"
+                disabled={pending}
+                onClick={() => chooseReminder(null)}
+                className={`${buttonClass} inline-flex items-center gap-1.5`}
+              >
+                <BellOff className="size-3.5" strokeWidth={1.8} aria-hidden />
+                Turn off
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      {notice ? <p className="text-xs text-[var(--text-secondary)]">{notice}</p> : null}
       {error ? <p className="text-xs text-red-600">{error}</p> : null}
     </li>
   );

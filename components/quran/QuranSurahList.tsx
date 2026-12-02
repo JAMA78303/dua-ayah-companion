@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Search } from "lucide-react";
+import { BookOpen, ChevronRight, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
+import { lastReadHref, readLastRead, type LastRead } from "@/lib/quran/lastRead";
 import type { QfChapter } from "@/lib/quranFoundation/chapters";
 
 export function QuranSurahList() {
@@ -11,6 +12,11 @@ export function QuranSurahList() {
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [lastRead, setLastRead] = useState<LastRead | null>(null);
+
+  useEffect(() => {
+    queueMicrotask(() => setLastRead(readLastRead()));
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -61,8 +67,35 @@ export function QuranSurahList() {
     );
   }
 
+  const lastChapter = lastRead ? chapters.find((c) => c.id === lastRead.surah) : undefined;
+
   return (
     <div className="space-y-4">
+      {lastRead && lastChapter && !query ? (
+        <Link
+          href={lastReadHref(lastRead)}
+          className="flex items-center gap-3.5 rounded-[18px] border border-[color-mix(in_srgb,var(--gold)_35%,transparent)] bg-[color-mix(in_srgb,var(--gold)_12%,var(--card-bg))] p-4 transition hover:opacity-90"
+        >
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] text-[var(--gold)]">
+            <BookOpen className="size-5" strokeWidth={1.6} aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1 space-y-1">
+            <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--gold)]">Continue reading</span>
+            <span className="block font-playfair text-xl font-semibold leading-tight text-[var(--text-primary)]">{lastChapter.nameSimple}</span>
+            <span className="block text-xs text-[var(--text-secondary)]">
+              {`Ayah ${lastRead.ayah} of ${lastChapter.versesCount}`}
+            </span>
+            <span className="block h-[3px] w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]" aria-hidden>
+              <span
+                className="block h-full rounded-full bg-[var(--gold)]"
+                style={{ width: `${Math.min(100, Math.round((lastRead.ayah / lastChapter.versesCount) * 100))}%` }}
+              />
+            </span>
+          </span>
+          <ChevronRight className="size-[17px] shrink-0 text-[var(--text-secondary)]" strokeWidth={1.6} aria-hidden />
+        </Link>
+      ) : null}
+
       <label className="flex min-h-12 items-center gap-2.5 rounded-[18px] border border-[var(--border)] bg-[var(--input-bg)] px-4 focus-within:border-[var(--accent-primary)]">
         <Search className="size-[18px] shrink-0 text-[var(--accent-primary)]" strokeWidth={1.6} aria-hidden />
         <span className="sr-only">Search surahs</span>

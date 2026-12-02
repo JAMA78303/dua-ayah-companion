@@ -8,6 +8,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { beforeAll, describe, expect, it } from "vitest";
 
+import { SUNNAH_SITUATIONS } from "@/lib/content/sunnahSituations";
 import { isValidAyahRef } from "@/lib/quran/verseCounts";
 import { EMOTION_CATEGORIES } from "@/types/emotions";
 
@@ -139,7 +140,7 @@ describe("migrations, run in order from scratch", () => {
   it("can re-run 012 onwards without changing anything", async () => {
     for (const file of migrationFiles.filter((f) => f >= "012")) await db.exec(readMigration(file));
     expect(await count(db, "SELECT 1 FROM ayah_pairings")).toBe(132);
-    expect(await count(db, "SELECT 1 FROM sunnah_duas")).toBe(36);
+    expect(await count(db, "SELECT 1 FROM sunnah_duas")).toBe(52);
   });
 
   it("gives every new user a profile row", async () => {
@@ -249,7 +250,7 @@ describe("permissions", () => {
   it("Sunnah duas stay hidden until an admin approves them, and their Arabic can't be edited", async () => {
     expect(await as(db, "anon", null, () => count(db, "SELECT 1 FROM sunnah_duas"))).toBe(0);
     expect(await as(db, "authenticated", USER, () => count(db, "SELECT 1 FROM sunnah_duas"))).toBe(0);
-    expect(await as(db, "authenticated", ADMIN, () => count(db, "SELECT 1 FROM sunnah_duas"))).toBe(36);
+    expect(await as(db, "authenticated", ADMIN, () => count(db, "SELECT 1 FROM sunnah_duas"))).toBe(52);
 
     const byUser = await as(db, "authenticated", USER, () => db.query("UPDATE sunnah_duas SET status = 'approved'"));
     expect(byUser.affectedRows).toBe(0);
@@ -267,6 +268,27 @@ describe("permissions", () => {
     expect(rows.filter((row) => !row.source_url).map((row) => row.id).sort()).toEqual(["120", "139", "159"]);
     expect(rows.filter((row) => !row.source).map((row) => row.id).sort()).toEqual(["139", "159"]);
     for (const row of rows.filter((r) => r.source_url)) expect(row.source_url).toMatch(/^https:\/\/sunnah\.com\/[a-z]+:\d+[a-z]?$/);
+  });
+
+  it("files every Sunnah dua under a situation the app knows (026)", async () => {
+    const known = new Set<string>(SUNNAH_SITUATIONS.map((situation) => situation.slug));
+    const { rows } = await db.query<{ situation: string }>("SELECT DISTINCT situation FROM sunnah_duas");
+    expect(rows.filter((row) => !known.has(row.situation))).toEqual([]);
+    expect(await count(db, "SELECT 1 FROM sunnah_duas WHERE situation IN ('waking', 'sleeping', 'travel', 'weather')")).toBe(7);
+  });
+
+  it("lets people set reminders only on their own duas, and only the known kinds (027)", async () => {
+    const { rows } = await as(db, "authenticated", USER, () =>
+      db.query<{ id: string }>("INSERT INTO personal_duas (user_id, text) VALUES ($1, 'a righteous spouse') RETURNING id", [USER]),
+    );
+    const id = rows[0]!.id;
+    const byOther = await as(db, "authenticated", ADMIN, () => db.query("UPDATE personal_duas SET remind = 'friday' WHERE id = $1", [id]));
+    expect(byOther.affectedRows).toBe(0);
+    const byOwner = await as(db, "authenticated", USER, () => db.query("UPDATE personal_duas SET remind = 'friday' WHERE id = $1", [id]));
+    expect(byOwner.affectedRows).toBe(1);
+    await expect(
+      as(db, "authenticated", USER, () => db.query("UPDATE personal_duas SET remind = 'hourly' WHERE id = $1", [id])),
+    ).rejects.toThrow(/check constraint/);
   });
 
   it("push subscriptions are server-only", async () => {
