@@ -17,15 +17,18 @@ export async function GET(request: Request) {
   const next = safeNextPath(nextRaw);
   const origin = url.origin;
 
+  // A used or expired password link goes back to "send a new one", not to the sign-in page.
+  const failed = `${origin}${next === "/reset-password" ? "/forgot-password?reason=expired" : "/login?reason=auth_error"}`;
+
   if (!code) {
-    return NextResponse.redirect(`${origin}/login?reason=auth_error`);
+    return NextResponse.redirect(failed);
   }
 
   const supabase = await createClient();
   const { error } = await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
-    return NextResponse.redirect(`${origin}/login?reason=auth_error`);
+    return NextResponse.redirect(failed);
   }
 
   return NextResponse.redirect(`${origin}${next}`);

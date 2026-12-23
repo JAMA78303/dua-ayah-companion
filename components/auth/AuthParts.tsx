@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
@@ -69,7 +70,14 @@ export function AuthNote({ children }: { children: ReactNode }) {
 export function AuthPrivacyLine() {
   return (
     <p className="text-center text-[11px] leading-relaxed text-[var(--text-secondary)]">
-      Your journal and personal duas are sent over an encrypted connection. We never sell personal data.
+      Your journal and personal duas are sent over an encrypted connection. We never sell personal data.{" "}
+      <Link href="/privacy" className="font-bold text-[var(--accent-primary)]">
+        Privacy
+      </Link>{" "}
+      ·{" "}
+      <Link href="/terms" className="font-bold text-[var(--accent-primary)]">
+        Terms
+      </Link>
     </p>
   );
 }

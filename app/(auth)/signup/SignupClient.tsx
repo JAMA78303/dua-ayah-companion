@@ -6,7 +6,7 @@ import { FormEvent, useState } from "react";
 
 import { LockKeyhole, Mail } from "lucide-react";
 
-import { AuthDivider, AuthError, AuthField, AuthHeading, AuthPrivacyLine, authPrimaryButton } from "@/components/auth/AuthParts";
+import { AuthDivider, AuthError, AuthField, AuthHeading, AuthNote, AuthPrivacyLine, authPrimaryButton } from "@/components/auth/AuthParts";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { createClient } from "@/lib/supabase/client";
 
@@ -21,6 +21,7 @@ export function SignupClient({ next }: SignupClientProps) {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [confirmSentTo, setConfirmSentTo] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -36,9 +37,18 @@ export function SignupClient({ next }: SignupClientProps) {
     setBusy(true);
     try {
       const supabase = createClient();
-      const { error: signError } = await supabase.auth.signUp({ email, password });
+      const { data, error: signError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
+      });
       if (signError) {
         setError(signError.message || "Could not create your account.");
+        return;
+      }
+      // No session yet: Supabase is waiting for them to confirm their email.
+      if (!data.session) {
+        setConfirmSentTo(email.trim());
         return;
       }
       router.replace("/?welcome=1");
@@ -46,6 +56,23 @@ export function SignupClient({ next }: SignupClientProps) {
     } finally {
       setBusy(false);
     }
+  }
+
+  if (confirmSentTo) {
+    return (
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 pb-8 pt-10">
+        <AuthHeading title="Check your email">
+          We&apos;ve sent a link to {confirmSentTo}. Open it to confirm your account, then sign in.
+        </AuthHeading>
+        <AuthNote>
+          It can take a few minutes. If you don&apos;t see it, look in your spam folder. If you already have an account, sign in or reset
+          your password instead.
+        </AuthNote>
+        <Link href={`/login?next=${encodeURIComponent(next)}`} className={authPrimaryButton}>
+          Go to sign in
+        </Link>
+      </main>
+    );
   }
 
   return (

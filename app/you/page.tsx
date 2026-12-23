@@ -91,7 +91,15 @@ export default async function YouPage() {
       <section className="card-elevated space-y-1 p-5">
         <p className="text-sm font-bold text-[var(--text-primary)]">Private by default</p>
         <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-          Your saves, journal and personal duas are yours alone. Nobody else can see them.
+          Your saves, journal and personal duas are yours alone. Other people using the app can&apos;t see them.
+        </p>
+        <p className="flex gap-5 text-xs font-bold text-[var(--accent-primary)]">
+          <Link href="/privacy" className="inline-flex min-h-11 items-center">
+            Privacy policy
+          </Link>
+          <Link href="/terms" className="inline-flex min-h-11 items-center">
+            Terms of use
+          </Link>
         </p>
       </section>
     </main>

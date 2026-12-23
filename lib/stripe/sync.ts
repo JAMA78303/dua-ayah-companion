@@ -66,7 +66,9 @@ export async function syncCustomer(stripe: Stripe, admin: SupabaseClient, custom
     // Checkout stores the customer id before redirecting, so this only happens if that
     // write was lost; fall back to the user id we put on the Stripe customer.
     const customer = await stripe.customers.retrieve(customerId);
-    const userId = "deleted" in customer && customer.deleted ? null : customer.metadata?.user_id;
+    // Deleted along with their account: there is no profile left to update, and nothing to retry.
+    if ("deleted" in customer && customer.deleted) return fields;
+    const userId = customer.metadata?.user_id;
     if (!userId) throw new Error(`no profile for customer ${customerId}`);
     const { error: linkError } = await admin
       .from("profiles")

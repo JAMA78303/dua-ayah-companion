@@ -93,6 +93,13 @@ describe("supporter status from Stripe", () => {
     await expect(syncCustomer(fakeStripe([subscription()]), admin, "cus_1")).rejects.toThrow(/no profile/);
   });
 
+  it("accepts events for a customer deleted with their account", async () => {
+    const { admin } = fakeAdmin([]);
+    const stripe = fakeStripe([subscription({ status: "canceled" })]);
+    vi.mocked(stripe.customers.retrieve).mockResolvedValue({ id: "cus_1", deleted: true } as never);
+    await expect(syncCustomer(stripe, admin, "cus_1")).resolves.toMatchObject({ is_premium: false });
+  });
+
   it("only reacts to events that can change supporter status", () => {
     const event = (type: string, object: Record<string, unknown>) => ({ type, data: { object } }) as unknown as Stripe.Event;
     expect(customerFromEvent(event("customer.subscription.deleted", { customer: "cus_1" }))).toBe("cus_1");

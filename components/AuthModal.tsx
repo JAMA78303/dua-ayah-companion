@@ -98,6 +98,9 @@ export function AuthModal({ open, onClose, onSuccess }: AuthModalProps) {
           <button type="submit" disabled={busy} className={authPrimaryButton}>
             {busy ? "Signing in…" : "Sign in"}
           </button>
+          <Link href="/forgot-password" className="flex min-h-11 items-center justify-center text-sm font-bold text-[var(--accent-primary)]">
+            Forgot password?
+          </Link>
         </form>
 
         <AuthDivider />
