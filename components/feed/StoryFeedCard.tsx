@@ -20,7 +20,7 @@ export function StoryFeedCard({ item }: { item: StoryItem }) {
       <div className="feed-geo-veil pointer-events-none absolute inset-0" aria-hidden />
 
       <div className="relative z-[1] flex min-h-0 flex-1 flex-col px-7 pb-6 pt-6 md:px-10">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
           Stories of the Prophets
         </p>
 

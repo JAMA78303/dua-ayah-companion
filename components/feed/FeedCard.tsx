@@ -100,6 +100,12 @@ export function FeedCard({ pairing, index, total, isActive }: FeedCardProps) {
 
   return (
     <div ref={cardRef} data-feed-card className="animate-card-enter relative flex min-h-0 flex-1 flex-col">
+      {/* Above the card, so it never covers the ayah. */}
+      {total && index === 0 && scrollHintVisible ? (
+        <p className="feed-scroll-hint-hide pointer-events-none absolute left-1 top-0 z-[2] text-xs font-bold text-[var(--accent-primary)]">
+          Swipe up ↑
+        </p>
+      ) : null}
       {total ? (
         <p className="pointer-events-none absolute right-1 top-0 z-[2] text-xs text-[var(--text-secondary)]">
           {index + 1} of {total}
@@ -107,14 +113,14 @@ export function FeedCard({ pairing, index, total, isActive }: FeedCardProps) {
       ) : null}
 
       {/* One full-screen moment per swipe; it scrolls inside only when a long pairing doesn't fit. */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-auto py-2">
+      <div className={`flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-auto pb-2 ${total ? "pt-6" : "pt-2"}`}>
         {/* my-auto centres when it fits and top-aligns when it overflows (justify-center would clip the top). */}
         <div className="my-auto flex flex-col gap-3">
           <article className="card-elevated space-y-4 p-[18px]" style={{ background: toneGradientVar(pairing.tone_tag) }}>
             <div className="flex items-center justify-between gap-3">
               <SurahReferencePill>{pillLabel}</SurahReferencePill>
               {pairing.emotion_category ? (
-                <span className="text-[10px] font-bold uppercase tracking-wide text-[var(--accent-primary)]">{`For ${pairing.emotion_category}`}</span>
+                <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--accent-primary)]">{`For ${pairing.emotion_category}`}</span>
               ) : null}
             </div>
 
@@ -124,7 +130,7 @@ export function FeedCard({ pairing, index, total, isActive }: FeedCardProps) {
               className="arabic-display text-right text-[clamp(26px,7vw,36px)] leading-[1.95] text-[var(--text-arabic)]"
             />
             <p className="font-playfair text-lg leading-[1.5] text-[var(--text-primary)]">{translation}</p>
-            <p className="text-[10px] text-[var(--text-secondary)]">Saheeh International</p>
+            <p className="text-[11px] text-[var(--text-secondary)]">Saheeh International</p>
 
             {qf?.audio ? (
               <AyahAudioPlayer
@@ -168,11 +174,6 @@ export function FeedCard({ pairing, index, total, isActive }: FeedCardProps) {
         </div>
       </div>
 
-      {index === 0 && scrollHintVisible ? (
-        <div className="feed-scroll-hint-hide pointer-events-none absolute inset-x-0 bottom-2 flex flex-col items-center gap-1 text-xs text-[var(--text-secondary)]">
-          <span>Swipe up ↑</span>
-        </div>
-      ) : null}
     </div>
   );
 }

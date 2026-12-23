@@ -4,7 +4,7 @@
   /* AppHeader height; the swipe feed fills the space between it and the bottom nav. */
   --app-header-h: 61px;
   --text-primary: #18302f;
-  --text-secondary: #697977;
+  --text-secondary: #5a6967;
   --border: #ded8cf;
   --bg-subtle: #f3eee7;
   --text-arabic: #18302f;
@@ -15,7 +15,7 @@
 :root {
   --bg-gradient: radial-gradient(ellipse at 30% 20%, #f5f0e8 0%, #faf8f5 50%, #f0ebe0 100%);
   --card-bg: #ffffff;
-  --accent: #1a8c8c;
+  --accent: #147676;
   --gold: #c8973a;
   --text-primary: #2d2d3a;
   --text-secondary: #6b6b80;
@@ -36,8 +36,10 @@
   --bg-subtle: #f0edea;
   --text-arabic: #1c1c2e;
   --accent-primary: var(--accent);
-  --accent-primary-hover: #147474;
+  --accent-primary-hover: #0f5f5f;
   --accent-gold: var(--gold);
+  /* Gold for text and small icons. The plain gold is too pale to read on the light themes. */
+  --gold-ink: #7d5710;
   --destructive: #c0444a;
   --background: var(--bg-base);
   --foreground: var(--text-primary);
@@ -53,10 +55,10 @@
 [data-theme="abyad"] {
   --bg-gradient: radial-gradient(ellipse at 30% 20%, #f5f0e8 0%, #faf8f5 50%, #f0ebe0 100%);
   --card-bg: #ffffff;
-  --accent: #1a8c8c;
+  --accent: #147676;
   --gold: #c8973a;
   --text-primary: #18302f;
-  --text-secondary: #697977;
+  --text-secondary: #5a6967;
   --border: #ded8cf;
   --pattern-color: rgba(200, 151, 58, 0.08);
   --pattern-opacity: 0.08;
@@ -64,7 +66,7 @@
   --bg-base: #faf8f5;
   --bg-subtle: #f3eee7;
   --text-arabic: #18302f;
-  --accent-primary-hover: #147474;
+  --accent-primary-hover: #0f5f5f;
   --input-bg: #ffffff;
   --on-accent-text: #ffffff;
   --card-shadow: 0 8px 24px rgba(52, 42, 32, 0.08);
@@ -90,6 +92,8 @@
   --on-accent-text: #12121f;
   --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   --gold-glow: 0 0 60px rgba(232, 201, 122, 0.12);
+  --gold-ink: var(--gold);
+  --destructive: #f09a94;
 }
 
 /* Al-Ahmar — The Red Kiswah */
@@ -112,6 +116,8 @@
   --on-accent-text: #12121f;
   --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   --gold-glow: 0 0 50px rgba(232, 201, 122, 0.1);
+  --gold-ink: var(--gold);
+  --destructive: #f09a94;
 }
 
 /* Al-Akhdar — The Green Kiswah */
@@ -134,6 +140,8 @@
   --on-accent-text: #12121f;
   --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   --gold-glow: 0 0 50px rgba(232, 201, 122, 0.1);
+  --gold-ink: var(--gold);
+  --destructive: #f09a94;
 }
 
 /* Al-Dhahabi — The Golden Kiswah */
@@ -156,6 +164,8 @@
   --on-accent-text: #1e1200;
   --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   --gold-glow: 0 0 55px rgba(240, 216, 144, 0.15);
+  --gold-ink: var(--gold);
+  --destructive: #f09a94;
 }
 
 /* Al-Mukhattam — The Striped Kiswah */
@@ -239,6 +249,27 @@ body {
   font-family: var(--font-nunito), Arial, Helvetica, sans-serif;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* One visible focus ring everywhere, for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* iPhones zoom the page when a focused field's text is under 16px. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 .font-scheherazade {
   font-family: var(--font-scheherazade), "Scheherazade New", serif;
 }
@@ -312,6 +343,17 @@ body {
 
 .animate-card-enter {
   animation: card-enter 300ms ease-out both;
+}
+
+.skeleton {
+  background: color-mix(in srgb, var(--text-secondary) 16%, transparent);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
 }
 
 /* In the components layer so a card's own utility classes (a tinted background, say) can override it. */
@@ -405,5 +447,11 @@ body {
   .recited-ayah,
   .recited-word {
     transition: none;
+  }
+
+  .skeleton,
+  .animate-card-enter,
+  .animate-feed-hint-chevron {
+    animation: none;
   }
 }

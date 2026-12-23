@@ -60,7 +60,7 @@ export function DuaSection({
       <h2
         className={
           compact
-            ? "text-[10px] font-bold uppercase tracking-wide text-[var(--text-secondary)]"
+            ? "text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]"
             : "font-playfair text-lg font-semibold text-[var(--text-primary)]"
         }
       >

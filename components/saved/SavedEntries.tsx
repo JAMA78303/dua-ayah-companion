@@ -8,7 +8,7 @@ import { SAVED_GROUPS, type SavedEntry } from "@/lib/saves/types";
 function SavedEntryCard({ entry }: { entry: SavedEntry }) {
   return (
     <article className="card-elevated space-y-3 p-5">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">{entry.eyebrow}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">{entry.eyebrow}</p>
       {entry.title ? <h3 className="font-playfair text-base font-semibold text-[var(--text-primary)]">{entry.title}</h3> : null}
       {entry.arabic ? (
         <p dir="rtl" lang="ar" className="font-scheherazade text-right text-2xl leading-[2] text-[var(--text-arabic)]">

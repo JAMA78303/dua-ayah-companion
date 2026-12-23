@@ -27,11 +27,11 @@ export default function StoriesPage() {
               href={`/stories/${story.slug}`}
               className="card-elevated flex h-full flex-col p-4 transition hover:border-[var(--accent-primary)]"
             >
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                {index + 1}
-              </span>
-              <span dir="rtl" lang="ar" className="font-scheherazade text-xl text-[var(--text-arabic)]">
-                {prophetArabicName(story.name)}
+              <span className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold text-[var(--text-secondary)]">{index + 1}</span>
+                <span dir="rtl" lang="ar" className="font-scheherazade text-2xl text-[var(--text-arabic)]">
+                  {prophetArabicName(story.name)}
+                </span>
               </span>
               <span className="mt-1 font-playfair text-lg font-semibold leading-tight text-[var(--text-primary)]">
                 {prophetEnglishLabel(story.name)}

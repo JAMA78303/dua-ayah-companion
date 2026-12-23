@@ -88,7 +88,7 @@ export default function HowToMakeDuaPage() {
               {section.points.map((point, index) => (
                 <li key={point.title} className="card-elevated flex gap-4 p-5">
                   {section.ordered ? (
-                    <span aria-hidden className="w-6 shrink-0 pt-0.5 font-playfair text-lg text-[var(--gold)]">
+                    <span aria-hidden className="w-6 shrink-0 pt-0.5 font-playfair text-lg text-[var(--gold-ink)]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   ) : null}

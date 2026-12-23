@@ -35,5 +35,5 @@ export function prophetEnglishLabel(name: string, asProphet = true): string {
   if (name.toLowerCase() === "muhammad") {
     return asProphet ? "Prophet Muhammad ﷺ" : "Muhammad ﷺ";
   }
-  return asProphet ? `Prophet ${name} (AS)` : `${name} (AS)`;
+  return asProphet ? `Prophet ${name}\u00a0(AS)` : `${name}\u00a0(AS)`;
 }

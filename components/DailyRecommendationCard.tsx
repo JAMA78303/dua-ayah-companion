@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Feather } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { SkeletonCard } from "@/components/layout/Skeleton";
 import { verseRefLabel } from "@/lib/quran/verseRef";
 
 interface DailyPairing {
@@ -36,9 +37,7 @@ export function DailyRecommendationCard() {
 
   if (isLoading) {
     return (
-      <section className="card-elevated p-[18px]">
-        <p className="text-xs text-[var(--text-secondary)]">Loading today&apos;s reflection...</p>
-      </section>
+      <SkeletonCard label="Loading today's reflection" lines={3} />
     );
   }
   if (!pairing) return null;
@@ -48,7 +47,7 @@ export function DailyRecommendationCard() {
   return (
     <Link href={`/result?pairingId=${pairing.id}`} className="card-elevated block space-y-3.5 p-[18px] transition hover:border-[var(--accent-primary)]">
       <div className="flex items-start justify-between">
-        <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[10px] font-bold text-[var(--text-secondary)]">Today&apos;s reflection</span>
+        <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-secondary)]">Today&apos;s reflection</span>
         <Feather className="size-[18px] text-[var(--accent-primary)]" strokeWidth={1.6} aria-hidden />
       </div>
       <p className="font-playfair text-[21px] leading-[1.4] text-[var(--text-primary)]">{prompt}</p>

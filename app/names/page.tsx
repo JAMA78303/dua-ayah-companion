@@ -21,7 +21,7 @@ export default function NamesPage() {
         </p>
         <Link
           href="/result?verseKey=7:180"
-          className="inline-block rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)] px-2.5 py-1 text-[10px] font-bold text-[var(--gold)]"
+          className="inline-flex min-h-9 items-center rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)] px-3.5 text-[11px] font-bold text-[var(--gold-ink)]"
         >
           Qur&apos;an 7:180
         </Link>

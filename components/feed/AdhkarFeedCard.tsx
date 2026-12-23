@@ -27,7 +27,7 @@ export function AdhkarFeedCard({ time, done, total }: AdhkarFeedCardProps) {
       }}
     >
       <div className="feed-geo-veil pointer-events-none absolute inset-0" aria-hidden />
-      <p className="relative text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
+      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
         {`${label} adhkar`}
       </p>
       <p dir="rtl" lang="ar" className="relative font-scheherazade text-4xl leading-relaxed text-[var(--text-arabic)]">

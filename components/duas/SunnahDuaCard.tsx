@@ -9,11 +9,11 @@ export function SunnahDuaCard({ dua, showSituation = false }: { dua: SunnahDua; 
     <article id={`sunnah-${dua.id}`} className="card-elevated scroll-mt-24 space-y-3 p-5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[10px] font-bold text-[var(--text-secondary)]">
+          <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-secondary)]">
             {showSituation ? situationTitle(dua.situation) : dua.source ?? "From the Sunnah"}
           </span>
           {dua.repeat > 1 ? (
-            <span className="rounded-full bg-[color-mix(in_srgb,var(--gold)_16%,transparent)] px-2.5 py-1 text-[10px] font-bold text-[var(--gold)]">
+            <span className="rounded-full bg-[color-mix(in_srgb,var(--gold)_16%,transparent)] px-2.5 py-1 text-[11px] font-bold text-[var(--gold-ink)]">
               {`Repeat ${dua.repeat}×`}
             </span>
           ) : null}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PageHeader } from "@/components/layout/PageHeader";
 import { fetchApprovedContentKeys } from "@/lib/content/approvedContent";
 import { COMPANION_STORIES } from "@/lib/content/companionStories";
 import { PROPHET_STORIES } from "@/lib/content/prophetStories";
@@ -23,7 +24,7 @@ function TileIcon({ path }: { path: string }) {
 
 const ICONS = {
   prophets: "M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2Zm4-11h6",
-  companions: "M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6",
+  companions: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9a6 6 0 0 1 12 0M16 4.4a3.5 3.5 0 0 1 0 6.2M17.5 14.4A6 6 0 0 1 21 20",
   names: "M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4-3.9-3.8 5.4-.8Z",
   duas: "M7 11V6a2 2 0 0 1 4 0v5m0-2a2 2 0 0 1 4 0v4a6 6 0 0 1-12 0v-2a2 2 0 0 1 4 0",
   adhkar: "M12 4v2m0 12v2M4 12h2m12 0h2M6.3 6.3l1.4 1.4m8.6 8.6 1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z",
@@ -46,11 +47,8 @@ export default async function LibraryPage() {
   ];
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 md:px-8">
-      <header className="space-y-1">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Stories, Names &amp; practice</p>
-        <h1 className="font-playfair text-4xl font-semibold text-[var(--text-primary)]">Library</h1>
-      </header>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-5 py-6 md:px-8">
+      <PageHeader eyebrow="Stories, Names & practice" title="Library" />
 
       <ul className="grid grid-cols-2 gap-3">
         {tiles.map((tile) => (
@@ -75,7 +73,7 @@ export default async function LibraryPage() {
           href="/duas/how-to"
           className="card-elevated flex gap-4 bg-[color-mix(in_srgb,var(--gold)_10%,var(--card-bg))] p-5 transition hover:border-[var(--gold)]"
         >
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--gold)] text-white" aria-hidden>
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--gold)] text-[#12121f]" aria-hidden>
             <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d={ICONS.guides} />
             </svg>

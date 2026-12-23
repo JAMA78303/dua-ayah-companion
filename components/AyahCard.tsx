@@ -280,7 +280,7 @@ export function AyahCard({
     <div className="animate-card-enter flex flex-col gap-4">
       {feeling ? (
         <header className="space-y-0.5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Guidance for what you feel</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Guidance for what you feel</p>
           <h1 className="font-playfair text-[30px] font-semibold capitalize text-[var(--text-primary)]">{`For ${feeling}`}</h1>
         </header>
       ) : null}
@@ -288,13 +288,13 @@ export function AyahCard({
       <article className="card-elevated space-y-[18px] p-[22px]" style={{ background: toneGradientVar(toneTag) }}>
         <div className="flex items-start justify-between gap-3">
           <SurahReferencePill>{pillLabel}</SurahReferencePill>
-          {feeling ? <span className="text-[10px] font-bold uppercase text-[var(--accent-primary)]">{feeling}</span> : null}
+          {feeling ? <span className="text-[11px] font-bold uppercase text-[var(--accent-primary)]">{feeling}</span> : null}
         </div>
         <div className="min-w-0 text-right">
           <ArabicAyahText text={arabicText} words={qfWords} activeWordIndex={isPlaying ? activeWordIndex : null} />
         </div>
         <p className="font-playfair text-lg leading-[1.5] text-[var(--text-primary)]">{translation}</p>
-        <p className="text-[10px] text-[var(--text-secondary)]">Saheeh International</p>
+        <p className="text-[11px] text-[var(--text-secondary)]">Saheeh International</p>
         {ayahTransliteration ? <p className="text-xs italic leading-[1.55] text-[var(--text-secondary)]">{ayahTransliteration}</p> : null}
         <div className="flex items-center justify-between border-t border-[var(--border)] pt-3 text-[11px] font-bold text-[var(--text-secondary)]">
           <SaveButton contentKey={saveKey} surah={surah} ayahNumber={ayahNumber} compact />
@@ -373,7 +373,7 @@ export function AyahCard({
         {tafsirOpen && qfTafsirLong?.trim() ? (
           <>
             <p className="whitespace-pre-wrap text-xs leading-[1.6] text-[var(--text-secondary)]">{qfTafsirLong}</p>
-            <span className="inline-block rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[10px] font-bold text-[var(--text-secondary)]">Tafsir Ibn Kathir · abridged</span>
+            <span className="inline-block rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-secondary)]">Tafsir Ibn Kathir · abridged</span>
           </>
         ) : null}
       </section>
@@ -383,7 +383,7 @@ export function AyahCard({
         <ol className="space-y-3">
           {reflectionPrompts.map((prompt, index) => (
             <li key={prompt} className="flex gap-2.5">
-              <span className="font-playfair text-lg leading-none text-[var(--gold)]">{String(index + 1).padStart(2, "0")}</span>
+              <span className="font-playfair text-lg leading-none text-[var(--gold-ink)]">{String(index + 1).padStart(2, "0")}</span>
               <span className="text-[13px] leading-[1.5] text-[var(--text-primary)]">{prompt}</span>
             </li>
           ))}

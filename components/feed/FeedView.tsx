@@ -160,7 +160,7 @@ export function FeedView({
   }, [pairings, storageKey]);
 
   return (
-    <div ref={feedContainerRef} className="h-dvh overflow-y-auto snap-y snap-mandatory">
+    <div ref={feedContainerRef} className="h-[calc(100dvh-var(--app-header-h)-3rem-1px-4rem)] overflow-y-auto overscroll-contain snap-y snap-mandatory">
       {pairings.map((pairing, index) => (
         <section
           key={pairing.id}
@@ -168,7 +168,7 @@ export function FeedView({
           ref={(node) => {
             cardRefs.current[index] = node as HTMLDivElement | null;
           }}
-          className="flex h-dvh snap-start snap-always flex-col bg-transparent px-3 pb-4 pt-3 md:px-5 md:pb-5 md:pt-4"
+          className="flex h-full snap-start snap-always flex-col bg-transparent px-3 pb-4 pt-3 md:px-5 md:pb-5 md:pt-4"
         >
           <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col">
             <FeedCard
@@ -184,9 +184,9 @@ export function FeedView({
       {!exhausted ? (
         <div ref={loadTriggerRef} className="h-1 w-full" />
       ) : (
-        <section className="h-dvh snap-start snap-always bg-transparent px-6 py-12">
+        <section className="h-full snap-start snap-always bg-transparent px-6 py-12">
           <div className="mx-auto flex h-full max-w-2xl flex-col items-center justify-center text-center">
-            <p className="text-2xl font-semibold text-[var(--text-primary)]">You&apos;ve reached the end</p>
+            <p className="font-playfair text-[28px] font-semibold text-[var(--text-primary)]">You&apos;ve reached the end</p>
             <p className="mt-3 text-sm italic text-[var(--text-secondary)]">
               &quot;We have not sent down the Qur&apos;an to you to cause you distress&quot;
             </p>
@@ -196,9 +196,9 @@ export function FeedView({
       )}
 
       {loading ? (
-        <div className="pointer-events-none fixed inset-x-0 bottom-4 z-10 flex justify-center">
+        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-10 flex justify-center">
           <span className="rounded-full bg-[var(--bg-card)]/90 px-3 py-1 text-xs text-[var(--text-secondary)] shadow-sm">
-            Loading more ayat...
+            Loading more ayat…
           </span>
         </div>
       ) : null}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 export type JournalServerEntry = {
   id: string;
@@ -23,10 +24,8 @@ const DATE_FORMAT: Intl.DateTimeFormatOptions = { day: "numeric", month: "short"
 
 export function JournalView({ entries, olderHiddenCount, isPremium }: JournalViewProps) {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-10 md:px-8">
-      <header className="space-y-1">
-        <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Private reflections</p>
-        <h1 className="font-playfair text-[32px] font-semibold leading-tight text-[var(--text-primary)]">Journal</h1>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-5 py-6 md:px-8">
+      <PageHeader eyebrow="Private reflections" title="Journal" back={{ href: "/you", label: "You" }}>
         <p className="text-sm text-[var(--text-secondary)]">
           {isPremium
             ? "Your reflections on the ayat, newest first."
@@ -37,7 +36,7 @@ export function JournalView({ entries, olderHiddenCount, isPremium }: JournalVie
           </Link>
           .
         </p>
-      </header>
+      </PageHeader>
 
       {entries.length === 0 ? (
         <p className="text-sm text-[var(--text-secondary)]">Your journal is waiting. Start with today&apos;s ayah.</p>
@@ -68,7 +67,7 @@ export function JournalView({ entries, olderHiddenCount, isPremium }: JournalVie
       )}
 
       {!isPremium && olderHiddenCount > 0 ? (
-        <p className="rounded-lg border border-[var(--accent-gold)]/40 bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-secondary)]">
+        <p className="card-elevated bg-[color-mix(in_srgb,var(--gold)_10%,var(--card-bg))] p-4 text-sm text-[var(--text-secondary)]">
           You have {olderHiddenCount} older reflection{olderHiddenCount === 1 ? "" : "s"}.{" "}
           <Link href="/supporter" className="font-medium text-[var(--accent-primary)] hover:opacity-80">
             Become a supporter

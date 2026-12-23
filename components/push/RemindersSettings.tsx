@@ -121,7 +121,7 @@ export function RemindersSettings() {
             type="button"
             onClick={() => void turnOn()}
             disabled={busy}
-            className="shrink-0 rounded-md bg-[var(--accent-primary)] px-3 py-1.5 text-sm font-semibold text-[var(--on-accent-text)] disabled:opacity-60"
+            className="shrink-0 min-h-11 rounded-full bg-[var(--accent-primary)] px-5 text-sm font-bold text-[var(--on-accent-text)] disabled:opacity-60"
           >
             {busy ? "Turning on…" : "Turn on"}
           </button>
@@ -152,7 +152,7 @@ export function RemindersSettings() {
       )}
 
       {error ? (
-        <p className="text-xs text-red-600" role="alert">
+        <p className="text-xs text-[var(--destructive)]" role="alert">
           {error}
         </p>
       ) : null}

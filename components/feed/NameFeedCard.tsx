@@ -20,7 +20,7 @@ export function NameFeedCard({ item }: { item: NameItem }) {
 
       <div className="relative z-[1] flex min-h-0 flex-1 flex-col px-7 pb-6 pt-6 md:px-10">
         <div className="flex items-center justify-between">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--gold)]">The Names of Allah</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-ink)]">The Names of Allah</p>
           <p className="text-xs text-[var(--text-secondary)]">{`${name.number} of 99`}</p>
         </div>
 

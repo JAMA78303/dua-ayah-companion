@@ -65,7 +65,7 @@ function StatusBadge({ status }: { status: string | undefined }) {
     status === "approved"
       ? "text-[var(--accent-primary)]"
       : status === "hidden" || status === "rejected"
-        ? "text-red-600"
+        ? "text-[var(--destructive)]"
         : "text-[var(--text-secondary)]";
   return <span className={`text-[11px] font-semibold uppercase tracking-wider ${tone}`}>{label}</span>;
 }

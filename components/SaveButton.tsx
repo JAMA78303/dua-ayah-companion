@@ -119,7 +119,7 @@ export function SaveButton({ contentKey, surah, ayahNumber, compact = false, ico
           disabled={isBusy}
           aria-pressed={isSaved}
           aria-label={isSaved ? "Saved" : "Save"}
-          className="flex size-9 items-center justify-center rounded-full text-[var(--text-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-primary)] disabled:opacity-50 aria-pressed:text-[var(--accent-primary)]"
+          className="-m-1 flex size-11 items-center justify-center rounded-full text-[var(--text-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-primary)] disabled:opacity-50 aria-pressed:text-[var(--accent-primary)]"
         >
           <Bookmark className="size-[18px]" strokeWidth={1.6} fill={isSaved ? "currentColor" : "none"} aria-hidden />
         </button>
@@ -131,8 +131,8 @@ export function SaveButton({ contentKey, surah, ayahNumber, compact = false, ico
         aria-pressed={isSaved}
         className={
           compact
-            ? "rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] disabled:opacity-50"
-            : "rounded-md border border-[var(--border)] px-3 py-1.5 text-sm text-[var(--text-primary)] transition hover:bg-[var(--bg-subtle)] disabled:opacity-50"
+            ? "rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] min-h-11 px-4 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] disabled:opacity-50"
+            : "min-h-11 rounded-full border border-[var(--border)] px-4 text-sm text-[var(--text-primary)] transition hover:bg-[var(--bg-subtle)] disabled:opacity-50"
         }
       >
         {isSaved ? "♥ Saved" : "♡ Save"}
@@ -143,7 +143,7 @@ export function SaveButton({ contentKey, surah, ayahNumber, compact = false, ico
           Signed-in saves sync to your account; this device keeps a local copy for offline browsing.
         </p>
       )}
-      {toast ? <p className="text-xs text-red-700">{toast}</p> : null}
+      {toast ? <p className="text-xs text-[var(--destructive)]">{toast}</p> : null}
 
       <AuthModal
         open={authOpen}

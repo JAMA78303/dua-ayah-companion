@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { MessagePage, messageActionClass } from "@/components/layout/MessagePage";
+import { BackLink } from "@/components/layout/BackLink";
 import { AyahCard } from "@/components/AyahCard";
 import { SunnahDuaCard } from "@/components/duas/SunnahDuaCard";
 import {
@@ -36,12 +38,16 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
 
     if (!Number.isFinite(surah) || !Number.isFinite(ayahNumber)) {
       return (
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-10 md:px-8">
-          <h1 className="text-xl font-semibold text-[var(--text-primary)]">Invalid verse</h1>
-          <Link href="/quran" className="text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
-            Back to Qur&apos;an
-          </Link>
-        </main>
+        <MessagePage
+          title="We couldn&apos;t find that ayah"
+          action={
+            <Link href="/quran" className={messageActionClass}>
+              Open the Qur&apos;an
+            </Link>
+          }
+        >
+          Choose a surah and open it from there.
+        </MessagePage>
       );
     }
 
@@ -50,15 +56,16 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
 
     if (!existing && !qf?.textUthmani && !qf?.translation) {
       return (
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-10 md:px-8">
-          <h1 className="text-xl font-semibold text-[var(--text-primary)]">Reflection unavailable</h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            We could not load this ayah right now. Please try again shortly.
-          </p>
-          <Link href={`/quran/${surah}`} className="text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
-            Back to surah
-          </Link>
-        </main>
+        <MessagePage
+          title="This ayah didn&apos;t load"
+          action={
+            <Link href={`/quran/${surah}`} className={messageActionClass}>
+              Open the surah
+            </Link>
+          }
+        >
+          Please try again shortly, or read it in its surah.
+        </MessagePage>
       );
     }
 
@@ -82,10 +89,8 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     const translation = qf?.translation ?? pairing.translation;
 
     return (
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10 md:px-8">
-        <Link href={`/quran/${surah}`} className="text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
-          ← Back to {getSurahName(surah)}
-        </Link>
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-5 py-6 md:px-8">
+        <BackLink href={`/quran/${surah}`} label={getSurahName(surah)} />
         <p className="text-xs text-[var(--text-secondary)]">
           Reflecting on {getSurahName(surah)} · Ayah {ayahNumber}
         </p>
@@ -120,15 +125,16 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     const pairing = await fetchPairingById(pairingId);
     if (!pairing) {
       return (
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-10 md:px-8">
-          <h1 className="text-xl font-semibold text-[var(--text-primary)]">Reflection unavailable</h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            We could not load this reflection right now.
-          </p>
-          <Link href="/discover" className="text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
-            Back to Discover
-          </Link>
-        </main>
+        <MessagePage
+          title="This reflection didn&apos;t load"
+          action={
+            <Link href="/discover" className={messageActionClass}>
+              Go to Discover
+            </Link>
+          }
+        >
+          It may still be under review. You can start again from Discover.
+        </MessagePage>
       );
     }
 
@@ -137,10 +143,8 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     const translation = qf?.translation ?? pairing.translation;
 
     return (
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10 md:px-8">
-        <Link href="/discover" className="text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
-          Back
-        </Link>
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-5 py-6 md:px-8">
+        <BackLink href="/discover" label="Discover" />
         <AyahCard
           pairingId={pairing.id}
           surah={pairing.surah}
@@ -169,15 +173,16 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
 
   if (!category || !isEmotionCategory(category)) {
     return (
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-10 md:px-8">
-        <h1 className="text-xl font-semibold text-[var(--text-primary)]">Invalid category</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Please return home and choose a valid emotion category.
-        </p>
-        <Link href="/discover" className="text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
-          Back to Discover
-        </Link>
-      </main>
+      <MessagePage
+          title="What are you feeling?"
+          action={
+            <Link href="/discover" className={messageActionClass}>
+              Go to Discover
+            </Link>
+          }
+        >
+          Choose a feeling on Discover to receive an ayah for it.
+        </MessagePage>
     );
   }
 
@@ -185,15 +190,16 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
 
   if (!pairing && sunnahDuas.length === 0) {
     return (
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-10 md:px-8">
-        <h1 className="text-xl font-semibold text-[var(--text-primary)]">Nothing here yet</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
+      <MessagePage
+          title="Nothing here yet"
+          action={
+            <Link href="/discover" className={messageActionClass}>
+              Choose another feeling
+            </Link>
+          }
+        >
           Ayat and duas for this feeling are still being reviewed. Please try another one for now.
-        </p>
-        <Link href="/discover" className="text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
-          Back to Discover
-        </Link>
-      </main>
+        </MessagePage>
     );
   }
 
@@ -201,10 +207,8 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
   const shownDuas = pickSunnahDuas(sunnahDuas, 3);
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10 md:px-8">
-      <Link href="/discover" className="text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
-        Back
-      </Link>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-5 py-6 md:px-8">
+      <BackLink href="/discover" label="Discover" />
       {pairing ? (
       <AyahCard
         pairingId={pairing.id}
@@ -232,14 +236,14 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
 
       {shownDuas.length > 0 ? (
         <section aria-labelledby="sunnah-duas-heading" className="space-y-4">
-          <h2 id="sunnah-duas-heading" className="font-playfair text-lg font-semibold text-[var(--text-primary)]">
+          <h2 id="sunnah-duas-heading" className="font-playfair text-[22px] font-semibold text-[var(--text-primary)]">
             Duas from the Sunnah
           </h2>
           {shownDuas.map((dua) => (
             <SunnahDuaCard key={dua.id} dua={dua} showSituation />
           ))}
           {sunnahDuas.length > shownDuas.length ? (
-            <Link href={`/duas?feeling=${category}`} className="block text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
+            <Link href={`/duas?feeling=${category}`} className="flex min-h-11 items-center text-sm font-bold text-[var(--accent-primary)] hover:opacity-80">
               {`All ${sunnahDuas.length} duas for ${category} →`}
             </Link>
           ) : null}

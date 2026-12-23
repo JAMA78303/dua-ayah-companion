@@ -110,6 +110,7 @@ export function BottomNav() {
             <Link
               key={href}
               href={href}
+              aria-current={active ? "page" : undefined}
               className={`flex flex-1 flex-col items-center justify-center gap-0.5 transition-transform duration-150 active:scale-95 ${
                 active ? "text-[var(--accent-primary)]" : "text-[var(--text-secondary)]"
               }`}

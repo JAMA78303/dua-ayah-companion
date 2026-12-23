@@ -36,7 +36,7 @@ export default async function SupporterConfirmedPage({ searchParams }: Supporter
         <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">May it be accepted.</p>
 
         <div className="mt-6 border-t border-[var(--border)] pt-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-gold)]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--gold-ink)]">
             What your support helps fund
           </p>
           <ul className="mt-3 list-inside list-disc space-y-2 text-sm text-[var(--text-secondary)]">
@@ -50,7 +50,7 @@ export default async function SupporterConfirmedPage({ searchParams }: Supporter
       <div className="flex justify-center">
         <Link
           href="/"
-          className="rounded-lg bg-[var(--accent-primary)] px-6 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
+          className="inline-flex min-h-12 items-center rounded-full bg-[var(--accent-primary)] px-7 text-sm font-bold text-[var(--on-accent-text)] transition hover:opacity-90"
         >
           Back to home
         </Link>

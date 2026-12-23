@@ -79,7 +79,7 @@ export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
       >
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--border)]" aria-hidden />
 
-        <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Reading, reminders &amp; account</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Reading, reminders &amp; account</p>
         <h2 id="settings-sheet-title" className="font-playfair text-[30px] font-semibold leading-tight text-[var(--text-primary)]">
           Settings
         </h2>

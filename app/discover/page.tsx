@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BookOpen, Bookmark, ChevronRight, Compass, HandHeart, NotebookPen, ScrollText, SunMoon } from "lucide-react";
 import { useState } from "react";
 
+import { PageHeader } from "@/components/layout/PageHeader";
 import { DailyRecommendationCard } from "@/components/DailyRecommendationCard";
 import { FeelingChips } from "@/components/discover/FeelingChips";
 import { EmotionInput } from "@/components/EmotionInput";
@@ -34,11 +35,8 @@ export default function DiscoverPage() {
 
   return (
     <>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-[18px] px-5 pb-8 pt-4 md:px-8">
-        <header className="space-y-0.5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">A place to begin</p>
-          <h1 className="font-playfair text-[30px] font-semibold text-[var(--text-primary)]">Discover</h1>
-        </header>
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-[18px] px-5 py-6 md:px-8">
+        <PageHeader eyebrow="A place to begin" title="Discover" />
 
         <section className="card-elevated space-y-3.5 bg-[color-mix(in_srgb,var(--gold)_12%,var(--card-bg))] p-5">
           <h2 className="font-playfair text-[27px] font-semibold leading-[1.15] text-[var(--text-primary)]">How are you feeling right now?</h2>
@@ -58,7 +56,7 @@ export default function DiscoverPage() {
         <section className="card-elevated space-y-1 p-4">
           <div className="flex items-center justify-between">
             <h2 className="font-playfair text-[21px] font-semibold text-[var(--text-primary)]">Practice &amp; library</h2>
-            <Link href="/library" className="text-xs font-bold text-[var(--accent-primary)]">
+            <Link href="/library" className="-mr-2 inline-flex min-h-11 items-center px-2 text-xs font-bold text-[var(--accent-primary)]">
               See all
             </Link>
           </div>

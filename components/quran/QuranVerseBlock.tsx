@@ -50,7 +50,7 @@ export function QuranVerseBlock({ verse, surahNumber, playback, hasReflection, o
       className="recited-ayah card-elevated scroll-mt-24 space-y-3 p-4"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="rounded-full bg-[color-mix(in_srgb,var(--gold)_16%,transparent)] px-2.5 py-1 text-[10px] font-bold text-[var(--gold)]">
+        <span className="rounded-full bg-[color-mix(in_srgb,var(--gold)_16%,transparent)] px-2.5 py-1 text-[11px] font-bold text-[var(--gold-ink)]">
           {verse.verseKey}
         </span>
         <div className="flex items-center">
@@ -98,7 +98,7 @@ export function QuranVerseBlock({ verse, surahNumber, playback, hasReflection, o
 
       {journalOpen ? (
         <div className="rounded-[14px] bg-[var(--bg-subtle)] p-3">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--gold)]">Your reflection · private</p>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--gold-ink)]">Your reflection · private</p>
           <JournalTextarea
             contentKey={contentKey}
             surah={surahNumber}

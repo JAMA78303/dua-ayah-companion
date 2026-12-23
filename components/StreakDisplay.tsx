@@ -56,18 +56,18 @@ export function StreakDisplay() {
 
   return (
     <section className="rounded-2xl border border-[var(--accent-gold)]/40 bg-[var(--bg-subtle)] p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-gold)]">Your rhythm</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--gold-ink)]">Your rhythm</p>
       <p className="mt-2 text-sm italic text-[var(--text-secondary)]">
         Every day you return is a day you chose this.
       </p>
       <div className="mt-3 flex gap-8 text-sm text-[var(--text-primary)]">
         <div>
           <p className="text-xs text-[var(--text-secondary)]">Current</p>
-          <p className="text-2xl font-semibold text-[var(--accent-gold)]">{current}</p>
+          <p className="text-2xl font-semibold text-[var(--gold-ink)]">{current}</p>
         </div>
         <div>
           <p className="text-xs text-[var(--text-secondary)]">Longest</p>
-          <p className="text-2xl font-semibold text-[var(--accent-gold)]">{longest}</p>
+          <p className="text-2xl font-semibold text-[var(--gold-ink)]">{longest}</p>
         </div>
       </div>
     </section>

@@ -75,7 +75,7 @@ function DuaItem({ dua }: { dua: PersonalDua }) {
         {dua.answered_at ? `Asked ${dateLabel(dua.created_at)} · Answered ${dateLabel(dua.answered_at)}` : `Asked ${dateLabel(dua.created_at)}`}
       </p>
       {dua.answered_note ? (
-        <p className="rounded-lg bg-[var(--bg-subtle)] px-3 py-2 text-sm italic text-[var(--text-secondary)]">{dua.answered_note}</p>
+        <p className="rounded-[14px] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm italic text-[var(--text-secondary)]">{dua.answered_note}</p>
       ) : null}
 
       {answering ? (
@@ -86,7 +86,7 @@ function DuaItem({ dua }: { dua: PersonalDua }) {
             onChange={(e) => setNote(e.target.value)}
             maxLength={1000}
             placeholder="How was it answered? (optional)"
-            className="w-full rounded-md border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none ring-[var(--accent-primary)] focus:ring-2"
+            className="w-full rounded-[14px] border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none ring-[var(--accent-primary)] focus:ring-2"
           />
           <div className="flex gap-2">
             <button type="button" disabled={pending} onClick={() => run(() => markDuaAnswered(dua.id, note))} className={buttonClass}>
@@ -170,7 +170,7 @@ function DuaItem({ dua }: { dua: PersonalDua }) {
         </div>
       ) : null}
       {notice ? <p className="text-xs text-[var(--text-secondary)]">{notice}</p> : null}
-      {error ? <p className="text-xs text-red-600">{error}</p> : null}
+      {error ? <p className="text-xs text-[var(--destructive)]">{error}</p> : null}
     </li>
   );
 }
@@ -209,15 +209,15 @@ export function MyDuasView({ duas }: { duas: PersonalDua[] }) {
           onChange={(e) => setText(e.target.value)}
           maxLength={1000}
           placeholder="What are you asking Allah for?"
-          className="w-full rounded-md border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none ring-[var(--accent-primary)] focus:ring-2"
+          className="w-full rounded-[14px] border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none ring-[var(--accent-primary)] focus:ring-2"
         />
         <div className="flex items-center justify-between">
-          {error ? <p className="text-xs text-red-600">{error}</p> : <span />}
+          {error ? <p className="text-xs text-[var(--destructive)]">{error}</p> : <span />}
           <button
             type="button"
             disabled={pending || !text.trim()}
             onClick={add}
-            className="rounded-full bg-[var(--accent-primary)] px-5 py-2 text-sm font-semibold text-[var(--on-accent-text)] disabled:opacity-60"
+            className="rounded-full bg-[var(--accent-primary)] min-h-11 px-6 text-sm font-bold text-[var(--on-accent-text)] disabled:opacity-60"
           >
             {pending ? "Saving..." : "Add"}
           </button>
@@ -225,7 +225,7 @@ export function MyDuasView({ duas }: { duas: PersonalDua[] }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-playfair text-lg font-semibold text-[var(--text-primary)]">{`Asking (${asking.length})`}</h2>
+        <h2 className="font-playfair text-[22px] font-semibold text-[var(--text-primary)]">{`Asking (${asking.length})`}</h2>
         {asking.length === 0 ? (
           <p className="text-sm text-[var(--text-secondary)]">Nothing here yet. Add the first thing on your heart.</p>
         ) : (
@@ -239,7 +239,7 @@ export function MyDuasView({ duas }: { duas: PersonalDua[] }) {
 
       {answered.length > 0 ? (
         <section className="space-y-3">
-          <h2 className="font-playfair text-lg font-semibold text-[var(--text-primary)]">{`Answered (${answered.length})`}</h2>
+          <h2 className="font-playfair text-[22px] font-semibold text-[var(--text-primary)]">{`Answered (${answered.length})`}</h2>
           <ul className="space-y-3">
             {answered.map((dua) => (
               <DuaItem key={dua.id} dua={dua} />

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CloudSun, LocateFixed, MapPin, Moon, MoonStar, Search, ShieldCheck, Sun, Sunrise, Sunset, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { SkeletonCard } from "@/components/layout/Skeleton";
 import { MoonCard } from "@/components/prayer/MoonCard";
 import { SkyScene } from "@/components/prayer/SkyScene";
 import { moonAge, moonIllumination, moonPhaseName } from "@/lib/prayer/moon";
@@ -189,7 +190,7 @@ export function PrayerTimesView() {
     }
   }
 
-  if (!settings) return <p className="text-sm text-[var(--text-secondary)]">Loading…</p>;
+  if (!settings) return <SkeletonCard label="Loading prayer times" lines={3} />;
 
   const nowMinutes = day ? minutesOf(nowInTimezone(day.timezone, now)) : 0;
   const upcoming = day ? nextPrayer(day.timings, nowInTimezone(day.timezone, now)) : null;
@@ -210,7 +211,7 @@ export function PrayerTimesView() {
     <div className="space-y-4">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
             {settings.location ? "Prayer times" : "Location needed"}
           </p>
           <h1 className="truncate font-playfair text-[32px] font-semibold leading-tight text-[var(--text-primary)]">
@@ -243,7 +244,7 @@ export function PrayerTimesView() {
                     <p className="font-playfair text-[38px] font-semibold leading-none tabular-nums text-[var(--text-primary)]">
                       {formatCountdown(upcoming.inMinutes).replace(/^in /, "")}
                     </p>
-                    <p className="pt-1 text-xs font-bold text-[var(--gold)]">{`Today · ${day.timings[upcoming.name]}`}</p>
+                    <p className="pt-1 text-xs font-bold text-[var(--gold-ink)]">{`Today · ${day.timings[upcoming.name]}`}</p>
                   </>
                 ) : (
                   // Tomorrow's Fajr is within a minute or two of today's.
@@ -318,7 +319,7 @@ export function PrayerTimesView() {
                       </Link>
                     </p>
                   </div>
-                  <Moon className="size-6 shrink-0 text-[var(--gold)]" strokeWidth={1.6} aria-hidden />
+                  <Moon className="size-6 shrink-0 text-[var(--gold-ink)]" strokeWidth={1.6} aria-hidden />
                 </section>
               ) : null}
 
@@ -381,7 +382,7 @@ export function PrayerTimesView() {
           {message ? <p className="text-xs text-[var(--text-secondary)]">{message}</p> : null}
           <section className="space-y-1 rounded-[18px] border border-[color-mix(in_srgb,var(--gold)_35%,transparent)] bg-[color-mix(in_srgb,var(--gold)_12%,var(--card-bg))] p-4">
             <p className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
-              <ShieldCheck className="size-4 text-[var(--gold)]" strokeWidth={1.8} aria-hidden />
+              <ShieldCheck className="size-4 text-[var(--gold-ink)]" strokeWidth={1.8} aria-hidden />
               Location stays private
             </p>
             <p className="text-xs text-[var(--text-secondary)]">

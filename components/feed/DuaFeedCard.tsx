@@ -17,7 +17,7 @@ export function DuaFeedCard({ item }: { item: DuaItem }) {
       <div className="feed-geo-veil pointer-events-none absolute inset-0" aria-hidden />
 
       <div className="relative z-[1] flex min-h-0 flex-1 flex-col px-7 pb-6 pt-6 md:px-10">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">Duas from the Sunnah</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">Duas from the Sunnah</p>
 
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           <div className="my-auto flex flex-col gap-4 py-4 text-center">
@@ -26,7 +26,7 @@ export function DuaFeedCard({ item }: { item: DuaItem }) {
               {dua.arabic}
             </p>
             {dua.repeat > 1 ? (
-              <p className="text-xs font-semibold text-[var(--gold)]">{`Say it ${dua.repeat === 2 ? "twice" : `${dua.repeat} times`}`}</p>
+              <p className="text-xs font-semibold text-[var(--gold-ink)]">{`Say it ${dua.repeat === 2 ? "twice" : `${dua.repeat} times`}`}</p>
             ) : null}
             {dua.transliteration ? (
               <p className="mx-auto max-w-prose text-sm italic leading-relaxed text-[var(--text-secondary)]">{dua.transliteration}</p>
