@@ -31,14 +31,15 @@ export function ThemeSettingsPanel({ open, onClose }: ThemeSettingsPanelProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="theme-panel-title"
-        className="card-elevated rounded-b-none rounded-t-2xl border-b-0 p-6"
+        className="card-elevated mx-auto max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-b-none rounded-t-[24px] border-b-0 px-5 pb-8 pt-3"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 id="theme-panel-title" className="font-playfair text-lg font-semibold text-[var(--text-primary)]">
+        <span className="mx-auto mb-4 block h-1 w-10 rounded-full bg-[var(--border)]" aria-hidden />
+        <h2 id="theme-panel-title" className="font-playfair text-[28px] leading-tight font-semibold text-[var(--text-primary)]">
           Kiswah themes
         </h2>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Six historical Kiswah colours — tap or hold a swatch to read its story. Al-Abyad and Al-Aswad are
+          Six historical colours. Tap one to use it, or hold to read its story. Al-Abyad and Al-Aswad are
           free; Supporters unlock all six.
         </p>
         <div className="mt-5">

@@ -48,12 +48,12 @@ export default async function NamePage({ params }: NamePageProps) {
           {name.arabic}
         </p>
         <p className="font-playfair text-[26px] font-semibold text-[var(--text-primary)]">{name.transliteration}</p>
-        <p className="text-sm font-bold text-[var(--gold)]">{name.meaning}</p>
+        <p className="text-sm font-bold text-[var(--gold-ink)]">{name.meaning}</p>
         <p className="pt-2 text-xs text-[var(--text-secondary)]">
           {name.refKind === "name" ? "Named in " : "Its meaning in the Qur'an: "}
           <Link
             href={`/result?verseKey=${name.ref}`}
-            className="inline-block rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)] px-2.5 py-1 font-bold text-[var(--gold)]"
+            className="inline-block rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)] px-2.5 py-1 font-bold text-[var(--gold-ink)]"
           >
             {refLabel}
           </Link>

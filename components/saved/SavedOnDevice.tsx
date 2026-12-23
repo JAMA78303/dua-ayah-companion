@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { SkeletonCard } from "@/components/layout/Skeleton";
 import { SAVED_EMPTY_MESSAGE, SavedEntries } from "@/components/saved/SavedEntries";
 import { getLocalSavedKeys } from "@/lib/local/savedKeys";
 import type { SavedEntry } from "@/lib/saves/types";
@@ -37,8 +38,8 @@ export function SavedOnDevice() {
     };
   }, []);
 
-  if (state.status === "loading") return <p className="text-sm text-[var(--text-secondary)]">Loading your saves…</p>;
-  if (state.status === "error") return <p className="text-sm text-red-700">Couldn&apos;t load your saves. Please try again.</p>;
+  if (state.status === "loading") return <SkeletonCard label="Loading your saves" />;
+  if (state.status === "error") return <p className="text-sm text-[var(--destructive)]">Couldn&apos;t load your saves. Please try again.</p>;
   if (state.entries.length === 0) return <p className="text-sm text-[var(--text-secondary)]">{SAVED_EMPTY_MESSAGE}</p>;
   return <SavedEntries entries={state.entries} />;
 }

@@ -42,14 +42,14 @@ export default async function SupporterPage() {
   const price = await supporterPriceLabel();
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-6 md:px-8">
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-5 py-6 md:px-8">
       <section className="space-y-7 rounded-[28px] bg-[radial-gradient(ellipse_at_50%_0%,#1d3532_0%,#0c1514_55%,#07090a_100%)] px-5 py-8 text-white shadow-[0_18px_48px_rgba(0,0,0,.28)]">
         <header className="flex flex-col items-center gap-3 text-center">
           <span className="flex size-16 items-center justify-center rounded-full bg-[#e3c172]">
             {/* eslint-disable-next-line @next/next/no-img-element -- tiny static brand asset */}
             <img src="/brand/star.svg" alt="" width={34} height={34} className="brightness-0" />
           </span>
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#e3c172]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e3c172]">
             {profile?.is_premium ? "Supporter" : "Supporter access"}
           </p>
           <h1 className="font-playfair text-[32px] font-semibold leading-tight">

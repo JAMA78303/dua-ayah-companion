@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PageHeader } from "@/components/layout/PageHeader";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -36,11 +37,8 @@ export default async function YouPage() {
     : null;
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 py-8 md:px-8">
-      <header className="space-y-1">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Your private space</p>
-        <h1 className="font-playfair text-4xl font-semibold text-[var(--text-primary)]">You</h1>
-      </header>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-5 py-6 md:px-8">
+      <PageHeader eyebrow="Your private space" title="You" />
 
       {!user ? (
         <section className="card-elevated space-y-4 bg-[color-mix(in_srgb,var(--gold)_10%,var(--card-bg))] p-5">

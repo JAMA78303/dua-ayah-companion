@@ -16,7 +16,7 @@ export default async function MyDuasPage() {
   if (error) ({ data, error } = await query("id, text, answered_at, answered_note, created_at"));
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 md:px-8">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-6 md:px-8">
       <PageHeader eyebrow="Your personal supplications" title="My duas" back={{ href: "/you", label: "You" }}>
         <p className="text-sm text-[var(--text-secondary)]">
           Keep the things you&apos;re asking Allah for in one place. When a dua is answered, mark it, so you can look back

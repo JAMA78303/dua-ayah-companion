@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Landmark } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 import { BiographiesToggle } from "@/components/layout/BiographiesToggle";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -42,7 +42,9 @@ export default async function CompanionsPage() {
             <li key={story.slug}>
               <Link href={`/companions/${story.slug}`} className="flex min-h-[68px] items-center gap-3 px-4 py-3 transition hover:bg-[var(--bg-subtle)]">
                 <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[14px] bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)] text-[var(--accent-primary)]">
-                  <Landmark className="size-[19px]" strokeWidth={1.6} aria-hidden />
+                  <span lang="ar" className="font-scheherazade text-[22px] font-bold leading-none" aria-hidden>
+                    {story.arabic.charAt(0)}
+                  </span>
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold text-[var(--text-primary)]">{story.name}</span>

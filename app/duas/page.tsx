@@ -79,7 +79,7 @@ export default async function DuasPage({ searchParams }: DuasPageProps) {
         <nav aria-label="Jump to a situation" className="card-elevated space-y-3 p-4">
           {groups.map((group) => (
             <div key={group.id} className="space-y-2">
-              <a href={`#group-${group.id}`} className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
+              <a href={`#group-${group.id}`} className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
                 {group.title}
               </a>
               <div className="flex flex-wrap gap-1.5">
@@ -102,7 +102,7 @@ export default async function DuasPage({ searchParams }: DuasPageProps) {
       {groups.map((group) => (
         <div key={group.id} id={`group-${group.id}`} className="scroll-mt-24 space-y-6">
           <header className="space-y-1 border-t border-[var(--border)] pt-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">{group.title}</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]">{group.title}</p>
             <p className="text-sm text-[var(--text-secondary)]">{group.blurb}</p>
           </header>
           {group.id === "day" ? (
@@ -110,7 +110,7 @@ export default async function DuasPage({ searchParams }: DuasPageProps) {
               href="/adhkar"
               className="card-elevated flex items-center gap-3 p-4 transition hover:bg-[var(--bg-subtle)]"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[color-mix(in_srgb,var(--gold)_16%,transparent)] text-[var(--gold)]">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[color-mix(in_srgb,var(--gold)_16%,transparent)] text-[var(--gold-ink)]">
                 <Sunrise className="size-[18px]" strokeWidth={1.6} aria-hidden />
               </span>
               <span className="min-w-0 flex-1">

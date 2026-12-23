@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { SkeletonCard } from "@/components/layout/Skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ReciterSelector } from "@/components/ReciterSelector";
 import { useReciter } from "@/components/ReciterProvider";
@@ -406,13 +407,11 @@ export function QuranSurahReader({ surahNumber, chapterMeta, startAyah = null }:
 
   if (loading) {
     return (
-      <section className="card-elevated space-y-3 p-5">
-        <span className="flex size-11 items-center justify-center rounded-[14px] bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)]">
-          <span className="size-4 animate-spin rounded-full border-2 border-[var(--accent-primary)] border-t-transparent" aria-hidden />
-        </span>
-        <p className="font-playfair text-xl font-semibold text-[var(--text-primary)]">Loading verses</p>
-        <p className="text-xs text-[var(--text-secondary)]">Preparing the Arabic, translation and recitation…</p>
-      </section>
+      <div className="space-y-4">
+        <PageHeader eyebrow={[chapterMeta?.translatedName, verseCount ? `${verseCount} ayat` : null].filter(Boolean).join(" · ") || "Surah"} title={englishName} arabic={arabicName !== englishName ? arabicName : undefined} back={{ href: "/quran", label: "Qur'an" }} />
+        <SkeletonCard label="Loading verses" lines={4} />
+        <SkeletonCard label="Loading verses" lines={4} />
+      </div>
     );
   }
 
@@ -463,14 +462,9 @@ export function QuranSurahReader({ surahNumber, chapterMeta, startAyah = null }:
       <PageHeader
         eyebrow={[chapterMeta?.translatedName, verseCount ? `${verseCount} ayat` : null].filter(Boolean).join(" · ") || "Surah"}
         title={englishName}
-        back={{ href: "/quran", label: "Qur'an" }}
-      >
-        {arabicName !== englishName ? (
-          <p dir="rtl" lang="ar" className="font-scheherazade text-right text-2xl text-[var(--text-arabic)]">
-            {arabicName}
-          </p>
-        ) : null}
-      </PageHeader>
+        arabic={arabicName !== englishName ? arabicName : undefined}
+        back={{ href: "/quran", label: "Qur\'an" }}
+      />
 
       <section className="card-elevated flex items-center gap-3 p-3.5">
         <button

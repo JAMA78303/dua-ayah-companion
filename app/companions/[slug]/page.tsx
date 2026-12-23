@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Headphones } from "lucide-react";
 import { notFound } from "next/navigation";
 
+import { BackLink } from "@/components/layout/BackLink";
 import { SaveButton } from "@/components/SaveButton";
 import { fetchApprovedContentKeys } from "@/lib/content/approvedContent";
 import { getCompanionStory } from "@/lib/content/companionStories";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: CompanionPageProps): Promise<
 }
 
 const chipClass =
-  "inline-block rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 text-xs text-[var(--accent-primary)] transition hover:border-[var(--accent-primary)]";
+  "inline-block rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-semibold text-[var(--accent-primary)] transition hover:border-[var(--accent-primary)]";
 
 export default async function CompanionPage({ params }: CompanionPageProps) {
   const { slug } = await params;
@@ -35,10 +36,8 @@ export default async function CompanionPage({ params }: CompanionPageProps) {
   if (chapters.length === 0) notFound();
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-5 py-6 md:px-8">
-      <Link href="/companions" className="text-sm font-medium text-[var(--accent-primary)] hover:opacity-80">
-        ← Stories of the Companions
-      </Link>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-5 py-6 md:px-8">
+      <BackLink href="/companions" label="Companions" />
 
       <header className="space-y-3 text-center">
         <p dir="rtl" lang="ar" className="font-scheherazade text-4xl text-[var(--text-arabic)]">
@@ -57,7 +56,7 @@ export default async function CompanionPage({ params }: CompanionPageProps) {
         {chapters.map(({ chapter, index }) => (
           <li key={chapter.title} id={`chapter-${index + 1}`} className="card-elevated scroll-mt-24 space-y-3 p-5 md:p-6">
             <h2 className="flex flex-col gap-1 font-playfair text-[22px] font-semibold leading-tight text-[var(--text-primary)]">
-              <span className="font-nunito text-[10px] font-bold uppercase tracking-wide text-[var(--gold)]">{`Chapter ${String(index + 1).padStart(2, "0")}`}</span>
+              <span className="font-nunito text-[11px] font-bold uppercase tracking-wide text-[var(--gold-ink)]">{`Chapter ${String(index + 1).padStart(2, "0")}`}</span>
               {chapter.title}
             </h2>
             {chapter.fromBiographies ? (
@@ -102,7 +101,7 @@ export default async function CompanionPage({ params }: CompanionPageProps) {
             href={`https://www.youtube.com/watch?v=${episode.videoId}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--gold)] px-4 py-2 text-center text-[13px] font-bold text-[#0a0a0f]"
+            className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--gold)] px-4 py-2 text-center text-[13px] font-bold text-[#0a0a0f] transition hover:opacity-90"
           >
             <Headphones className="size-[17px] shrink-0" strokeWidth={1.6} aria-hidden />
             {story.episodes.length === 1 ? "Listen to the full story" : episode.title.split(" | ")[0]}

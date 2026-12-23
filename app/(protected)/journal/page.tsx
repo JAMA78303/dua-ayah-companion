@@ -77,7 +77,7 @@ export default async function JournalPage() {
 
   if (error) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-10">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-6 md:px-8">
         <p className="text-sm text-[var(--text-secondary)]">
           We couldn&apos;t load your journal right now. Please try again shortly.
         </p>

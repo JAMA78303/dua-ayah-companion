@@ -23,7 +23,7 @@ const RHYTHM = [
   { Icon: HandHeart, title: "Answer with dua", body: "Sourced words to return to Allah with, then a moment to reflect." },
 ];
 
-const eyebrow = "text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]";
+const eyebrow = "text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-primary)]";
 const title = "font-playfair text-[30px] font-semibold leading-tight text-[var(--text-primary)]";
 
 /** An iPhone browser tab that hasn't been added to the Home Screen. */
@@ -90,7 +90,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
             <p className="font-playfair text-xl leading-snug text-[var(--text-primary)]">
               &ldquo;And He is with you wherever you are.&rdquo;
             </p>
-            <span className="rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)] px-3 py-1 text-[11px] font-bold text-[var(--gold)]">
+            <span className="rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)] px-3 py-1 text-[11px] font-bold text-[var(--gold-ink)]">
               Qur&apos;an 57:4
             </span>
             <p className="max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -163,7 +163,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                         {r.style ? <span className="block text-[11px] text-[var(--text-secondary)]">{r.style}</span> : null}
                       </span>
                       {reciterId === r.id ? (
-                        <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[10px] font-bold text-[var(--text-secondary)]">Selected</span>
+                        <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-secondary)]">Selected</span>
                       ) : null}
                     </button>
                   </li>
@@ -189,7 +189,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
                 { Icon: Check, text: "Keep the name “Companion” and tap Add." },
               ].map(({ Icon, text }, i) => (
                 <li key={text} className="flex items-center gap-3">
-                  <span className="w-6 shrink-0 font-playfair text-lg text-[var(--gold)]">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="w-6 shrink-0 font-playfair text-lg text-[var(--gold-ink)]">{String(i + 1).padStart(2, "0")}</span>
                   <span className="card-elevated flex flex-1 items-center gap-3 p-3.5">
                     <Icon className="size-[18px] shrink-0 text-[var(--accent-primary)]" strokeWidth={1.6} aria-hidden />
                     <span className="text-sm text-[var(--text-primary)]">{text}</span>
@@ -208,7 +208,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
             <h1 className={title}>Your Companion is ready</h1>
             <p className="max-w-xs text-sm text-[var(--text-secondary)]">Begin with what you&apos;re feeling, or simply sit with an ayah.</p>
             <figure className="card-elevated w-full space-y-3 p-5 text-left">
-              <span className="rounded-full bg-[color-mix(in_srgb,var(--gold)_16%,transparent)] px-2.5 py-1 text-[10px] font-bold text-[var(--gold)]">
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--gold)_16%,transparent)] px-2.5 py-1 text-[11px] font-bold text-[var(--gold-ink)]">
                 Ash-Sharh 94:5
               </span>
               <p dir="rtl" lang="ar" className="font-scheherazade text-right text-[32px] leading-[1.9] text-[var(--text-arabic)]">

@@ -36,7 +36,7 @@ export function NamesList() {
           {names.map((name) => (
             <li key={name.number}>
               <Link href={`/names/${name.number}`} className="flex min-h-[64px] items-center gap-3 px-4 py-2 transition hover:bg-[var(--bg-subtle)]">
-                <span className="w-7 shrink-0 text-xs font-bold text-[var(--gold)]">{String(name.number).padStart(2, "0")}</span>
+                <span className="w-7 shrink-0 text-xs font-bold text-[var(--gold-ink)]">{String(name.number).padStart(2, "0")}</span>
                 <span dir="rtl" lang="ar" className="font-scheherazade w-24 shrink-0 text-right text-2xl leading-snug text-[var(--text-arabic)]">
                   {name.arabic}
                 </span>

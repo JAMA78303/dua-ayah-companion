@@ -43,7 +43,7 @@ export function AuthField({ id, label, Icon, placeholder, ...input }: AuthFieldP
 
 export function AuthDivider() {
   return (
-    <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-secondary)]" aria-hidden>
+    <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--text-secondary)]" aria-hidden>
       <span className="h-px flex-1 bg-[var(--border)]" />
       or
       <span className="h-px flex-1 bg-[var(--border)]" />

@@ -43,15 +43,13 @@ export default async function ProphetDetailPage({
       <PageHeader
         eyebrow={`${pairings.length} ${pairings.length === 1 ? "dua" : "duas"} in the Qur'an`}
         title={prophetEnglishLabel(figureName, isProphet)}
+        arabic={prophetArabicName(figureName)}
         back={{ href: "/prophets", label: "Duas of the Prophets" }}
       >
-        <p dir="rtl" lang="ar" className="font-scheherazade text-right text-3xl text-[var(--text-arabic)]">
-          {prophetArabicName(figureName)}
-        </p>
         {story ? (
           <Link
             href={`/stories/${story.slug}`}
-            className="inline-flex min-h-9 items-center rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_14%,transparent)] px-4 text-xs font-bold text-[var(--text-primary)]"
+            className="mt-2 inline-flex min-h-11 items-center rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_14%,transparent)] px-4 text-xs font-bold text-[var(--text-primary)]"
           >
             {`Read the story of ${prophetEnglishLabel(figureName)}`}
           </Link>

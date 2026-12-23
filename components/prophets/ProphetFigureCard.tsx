@@ -12,12 +12,12 @@ export function ProphetFigureCard({ name, duaCount, asProphet = true }: ProphetF
   return (
     <Link
       href={`/prophets/${encodeURIComponent(name)}`}
-      className="card-elevated block rounded-2xl bg-gradient-to-br from-[var(--card-bg)] to-[var(--bg-subtle)] p-5 transition hover:border-[var(--accent-primary)]"
+      className="card-elevated block rounded-2xl bg-gradient-to-br from-[var(--card-bg)] to-[var(--bg-subtle)] p-4 transition hover:border-[var(--accent-primary)]"
     >
-      <p dir="rtl" lang="ar" className="font-scheherazade text-xl text-[var(--text-arabic)]">
+      <p dir="rtl" lang="ar" className="font-scheherazade text-2xl text-[var(--text-arabic)]">
         {prophetArabicName(name)}
       </p>
-      <p className="mt-2 font-nunito text-sm font-semibold text-[var(--text-primary)]">
+      <p className="mt-1 font-playfair text-lg font-semibold leading-tight text-[var(--text-primary)]">
         {prophetEnglishLabel(name, asProphet)}
       </p>
       <p className="mt-2 text-xs text-[var(--accent-primary)]">

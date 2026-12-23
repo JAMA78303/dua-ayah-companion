@@ -8,6 +8,9 @@ import {
 export function applyThemeToDocument(theme: ThemeId) {
   if (typeof document === "undefined") return;
   document.documentElement.setAttribute("data-theme", theme);
+  // The phone's status bar takes the page colour, so it doesn't sit as a teal strip above a dark theme.
+  const background = getComputedStyle(document.documentElement).getPropertyValue("--bg-base").trim();
+  if (background) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", background);
 }
 
 export function readStoredTheme(): ThemeId {

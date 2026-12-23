@@ -15,8 +15,8 @@ export async function SavedSignedIn({ userId }: { userId: string }) {
 
   if (error) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-10">
-        <p className="text-sm text-red-700">Could not load saves: {error.message}</p>
+      <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-6 md:px-8">
+        <p className="text-sm text-[var(--destructive)]">Your saves couldn&apos;t be loaded right now. Please try again shortly.</p>
         <Link href="/" className="mt-4 inline-block text-sm text-[var(--accent-primary)]">
           Back home
         </Link>
@@ -36,7 +36,7 @@ export async function SavedSignedIn({ userId }: { userId: string }) {
         <section className="card-elevated space-y-3 p-4">
           <div className="flex items-center justify-between">
             <p className="font-playfair text-lg font-semibold text-[var(--text-primary)]">{`${FREE_SAVE_CAP}-save free account limit`}</p>
-            <span className="rounded-full bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] px-2.5 py-1 text-[10px] font-bold text-[var(--gold)]">
+            <span className="rounded-full bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] px-2.5 py-1 text-[11px] font-bold text-[var(--gold-ink)]">
               {`${Math.min(keys.length, FREE_SAVE_CAP)} / ${FREE_SAVE_CAP}`}
             </span>
           </div>

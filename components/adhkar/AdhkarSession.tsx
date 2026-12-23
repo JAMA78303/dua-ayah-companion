@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check, CircleCheck, Sunrise, Sunset } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { SkeletonCard } from "@/components/layout/Skeleton";
 import { SaveButton } from "@/components/SaveButton";
 import { adhkarCompletion, readAdhkarProgress, writeAdhkarProgress, type AdhkarProgress } from "@/lib/adhkar/progress";
 import { adhkarFor, adhkarTimeNow, type AdhkarTime, type Dhikr } from "@/lib/content/adhkar";
@@ -34,10 +35,10 @@ function DhikrCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           {dhikr.title ? (
-            <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[10px] font-bold text-[var(--text-secondary)]">{dhikr.title}</span>
+            <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-secondary)]">{dhikr.title}</span>
           ) : null}
           {dhikr.repeat > 1 ? (
-            <span className="rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_14%,transparent)] px-2.5 py-1 text-[10px] font-bold text-[var(--accent-primary)]">
+            <span className="rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_14%,transparent)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent-primary)]">
               {`${dhikr.repeat}×`}
             </span>
           ) : null}
@@ -114,7 +115,7 @@ export function AdhkarSession({ initialTime }: { initialTime?: AdhkarTime }) {
   }, [time]);
 
   if (!time) {
-    return <p className="text-sm text-[var(--text-secondary)]">Loading…</p>;
+    return <SkeletonCard label="Loading adhkar" lines={5} />;
   }
 
   const list = adhkarFor(time);

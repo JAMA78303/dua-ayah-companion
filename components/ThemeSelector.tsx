@@ -45,7 +45,7 @@ export function ThemeSelector() {
   return (
     <div>
       <div
-        className="flex gap-3 overflow-x-auto pb-2 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mx-auto grid max-w-md grid-cols-3 gap-x-2 gap-y-5"
         role="listbox"
         aria-label="Choose a Kiswah theme"
       >
@@ -55,7 +55,7 @@ export function ThemeSelector() {
           const selected = theme === id;
 
           return (
-            <div key={id} className="relative flex w-[5.25rem] shrink-0 flex-col items-center gap-1.5">
+            <div key={id} className="relative flex flex-col items-center gap-1.5">
               <button
                 type="button"
                 role="option"
@@ -67,9 +67,9 @@ export function ThemeSelector() {
                 onPointerLeave={clearHoldTimer}
                 onPointerCancel={clearHoldTimer}
                 onContextMenu={(e) => e.preventDefault()}
-                className={`relative size-12 rounded-full transition-transform duration-150 active:scale-95 ${
+                className={`relative size-14 rounded-full border border-[var(--border)] transition-transform duration-150 active:scale-95 ${
                   selected
-                    ? "ring-[3px] ring-[var(--gold)] ring-offset-2 ring-offset-[var(--bg-base)]"
+                    ? "ring-[3px] ring-[var(--gold)] ring-offset-2 ring-offset-[var(--card-bg)]"
                     : ""
                 }`}
                 style={{ background: THEME_SWATCH_GRADIENTS[id] }}
@@ -89,11 +89,11 @@ export function ThemeSelector() {
               <p
                 dir="rtl"
                 lang="ar"
-                className="font-scheherazade text-center text-[13px] leading-tight text-[var(--text-primary)]"
+                className="font-scheherazade text-center mt-1 text-base leading-tight text-[var(--text-primary)]"
               >
                 {meta.nameArabic}
               </p>
-              <p className="text-center text-[10px] leading-tight text-[var(--text-secondary)]">
+              <p className="text-center text-[11px] leading-tight text-[var(--text-secondary)]">
                 {meta.nameEnglish}
               </p>
             </div>
@@ -101,15 +101,15 @@ export function ThemeSelector() {
         })}
       </div>
 
-      {/* The held swatch's story shows here: the swatch row scrolls sideways, which clips anything drawn above it. */}
-      <section className="mx-auto mt-6 min-h-[7rem] max-w-[300px] space-y-2 text-center" aria-live="polite">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--gold)]">
+      {/* The chosen or held swatch's story shows here. */}
+      <section className="mx-auto mt-6 min-h-[7rem] max-w-[340px] space-y-2 text-center" aria-live="polite">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-ink)]">
           {tooltipId ? KISWAH_THEME_META[tooltipId].nameEnglish : "The Kiswah throughout history"}
         </h3>
         <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
           {tooltipId
             ? KISWAH_THEME_META[tooltipId].historicalNote
-            : "The Kiswah — the cloth that covers the Ka'bah — has changed colour many times across Islamic history. Each theme in this app reflects one of those historical coverings."}
+            : "The Kiswah, the cloth that covers the Ka'bah, has changed colour many times across Islamic history. Each theme in this app reflects one of those historical coverings."}
         </p>
       </section>
 

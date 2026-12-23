@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BookOpen, ChevronRight, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
+import { SkeletonRows } from "@/components/layout/Skeleton";
 import { lastReadHref, readLastRead, type LastRead } from "@/lib/quran/lastRead";
 import type { QfChapter } from "@/lib/quranFoundation/chapters";
 
@@ -53,7 +54,7 @@ export function QuranSurahList() {
   }, [chapters, query]);
 
   if (loading) {
-    return <p className="text-sm text-[var(--text-secondary)]">Loading surahs…</p>;
+    return <SkeletonRows label="Loading surahs" />;
   }
 
   if (error) {
@@ -76,11 +77,11 @@ export function QuranSurahList() {
           href={lastReadHref(lastRead)}
           className="flex items-center gap-3.5 rounded-[18px] border border-[color-mix(in_srgb,var(--gold)_35%,transparent)] bg-[color-mix(in_srgb,var(--gold)_12%,var(--card-bg))] p-4 transition hover:opacity-90"
         >
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] text-[var(--gold)]">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] text-[var(--gold-ink)]">
             <BookOpen className="size-5" strokeWidth={1.6} aria-hidden />
           </span>
           <span className="min-w-0 flex-1 space-y-1">
-            <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--gold)]">Continue reading</span>
+            <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--gold-ink)]">Continue reading</span>
             <span className="block font-playfair text-xl font-semibold leading-tight text-[var(--text-primary)]">{lastChapter.nameSimple}</span>
             <span className="block text-xs text-[var(--text-secondary)]">
               {`Ayah ${lastRead.ayah} of ${lastChapter.versesCount}`}
@@ -103,7 +104,7 @@ export function QuranSurahList() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name, meaning or number"
+          placeholder="Name, meaning or number"
           className="w-full bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-secondary)]"
         />
       </label>
