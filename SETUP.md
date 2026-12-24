@@ -11,6 +11,30 @@ In the Supabase dashboard → **Authentication** → **URL configuration**, add:
 
 Legacy `/callback` is forwarded to `/auth/callback` for older redirect URLs, but new projects should use **`/auth/callback`** only.
 
+### Password reset email
+
+In **Authentication → Emails → Reset password**, point the link at the app, so it works in any browser or device
+(the default link only works in the browser that asked for it, which breaks when the app is on the Home Screen):
+
+```html
+<a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}">Choose a new password</a>
+```
+
+Supabase's built-in email is for testing only. Add your own SMTP provider before launch.
+
+## Reminders
+
+Supabase calls `/api/cron/reminders` every hour (migration `028_reminder_schedule.sql`). Once the app is live, run this
+in the SQL editor with your own values. The second must match `CRON_SECRET` in Vercel:
+
+```sql
+SELECT vault.create_secret('https://your-domain', 'companion_site_url');
+SELECT vault.create_secret('your CRON_SECRET', 'companion_cron_secret');
+```
+
+To check it, run `SELECT private.send_reminders();`, wait a few seconds, then
+`SELECT status_code, content FROM net._http_response ORDER BY created DESC LIMIT 1;`. You should see 200.
+
 ## Google Cloud Console
 
 OAuth client **Authorised redirect URIs** must include Supabase’s Google handler (from Supabase docs) **and** your site callback if required by your flow. Also add **JavaScript origins** for:

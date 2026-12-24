@@ -433,3 +433,55 @@ describe("journaling on any ayah (023)", () => {
     expect(await count(db, "SELECT 1 FROM journal_entries")).toBe(before);
   });
 });
+
+describe("reminder schedule", () => {
+  let db: PGlite;
+  beforeAll(async () => {
+    db = await freshDatabase();
+    // Stand-ins for Supabase Vault and pg_net.
+    await db.exec(`
+      CREATE SCHEMA vault; CREATE TABLE vault.decrypted_secrets (name text, decrypted_secret text);
+      CREATE SCHEMA net; CREATE TABLE net.calls (url text, headers jsonb);
+      CREATE FUNCTION net.http_get(url text, params jsonb DEFAULT '{}', headers jsonb DEFAULT '{}', timeout_milliseconds int DEFAULT 1000)
+        RETURNS bigint LANGUAGE sql AS $$ INSERT INTO net.calls VALUES (url, headers); SELECT 1::bigint $$;
+    `);
+  });
+
+  it("does nothing until both values are set, then calls the app with the secret", async () => {
+    await db.exec("SELECT private.send_reminders()");
+    await db.exec("INSERT INTO vault.decrypted_secrets VALUES ('companion_cron_secret', 's3cret'), ('companion_site_url', 'http://plain.test')");
+    await db.exec("SELECT private.send_reminders()");
+    expect(await count(db, "SELECT 1 FROM net.calls")).toBe(0);
+    await db.exec("UPDATE vault.decrypted_secrets SET decrypted_secret = 'https://app.test/' WHERE name = 'companion_site_url'");
+    await db.exec("SELECT private.send_reminders()");
+    const { rows } = await db.query("SELECT url, headers FROM net.calls");
+    expect(rows).toEqual([{ url: "https://app.test/api/cron/reminders", headers: { Authorization: "Bearer s3cret" } }]);
+  });
+
+  it("can't be run by people using the app", async () => {
+    for (const role of ["anon", "authenticated"] as const) {
+      await expect(as(db, role, null, () => db.query("SELECT private.send_reminders()"))).rejects.toThrow(/permission denied/);
+    }
+  });
+});
+
+describe("deleting an account", () => {
+  it("takes the person's saves, journal, duas and profile with it", async () => {
+    const db = await freshDatabase();
+    const id = "00000000-0000-4000-8000-0000000000aa";
+    await db.query("INSERT INTO auth.users (id, email) VALUES ($1, 'gone@example.com')", [id]);
+    await db.query("INSERT INTO public.profiles (id) VALUES ($1) ON CONFLICT DO NOTHING", [id]);
+    await db.query("INSERT INTO personal_duas (user_id, text) VALUES ($1, 'x')", [id]);
+    await db.query("INSERT INTO journal_entries (user_id, content_key, content) VALUES ($1, 'ayah:1:1', 'x')", [id]);
+    await db.query("INSERT INTO saved_items (user_id, content_key) VALUES ($1, 'ayah:1:1')", [id]);
+    await db.query("INSERT INTO resonance_feedback (pairing_id, user_id, response) SELECT id, $1, true FROM ayah_pairings LIMIT 1", [id]);
+    // Feedback would block the deletion, which is why the app removes it first.
+    await expect(db.query("DELETE FROM auth.users WHERE id = $1", [id])).rejects.toThrow(/resonance_feedback/);
+    await db.query("DELETE FROM resonance_feedback WHERE user_id = $1", [id]);
+    await db.query("DELETE FROM auth.users WHERE id = $1", [id]);
+    for (const table of ["personal_duas", "journal_entries", "saved_items"]) {
+      expect(await count(db, `SELECT 1 FROM ${table} WHERE user_id = '${id}'`)).toBe(0);
+    }
+    expect(await count(db, `SELECT 1 FROM public.profiles WHERE id = '${id}'`)).toBe(0);
+  });
+});

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const HIDDEN_PREFIXES = ["/login", "/signup", "/auth"];
+const HIDDEN_PREFIXES = ["/login", "/signup", "/forgot-password", "/reset-password", "/auth"];
 
 function isHiddenPath(pathname: string) {
   if (pathname.startsWith("/onboarding")) return true;
@@ -73,7 +73,7 @@ function YouIcon() {
 }
 
 const LIBRARY_PREFIXES = ["/library", "/prophets", "/prophetic", "/stories", "/companions", "/names", "/duas", "/adhkar"];
-const YOU_PREFIXES = ["/you", "/saved", "/favourites", "/journal", "/my-duas", "/supporter"];
+const YOU_PREFIXES = ["/you", "/saved", "/favourites", "/journal", "/my-duas", "/supporter", "/account", "/privacy", "/terms"];
 const startsWithAny = (p: string, prefixes: string[]) => prefixes.some((prefix) => p === prefix || p.startsWith(`${prefix}/`));
 
 const TABS = [

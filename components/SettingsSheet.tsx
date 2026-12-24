@@ -119,6 +119,9 @@ export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
                   Review content →
                 </Link>
               ) : null}
+              <Link href="/account/delete" onClick={onClose} className="inline-flex min-h-11 items-center text-xs font-bold text-[var(--destructive)]">
+                Delete my account
+              </Link>
             </>
           ) : (
             <div className="flex items-center justify-between gap-3">
@@ -133,6 +136,15 @@ export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
             </div>
           )}
         </section>
+
+        <p className="mt-3 flex justify-center gap-2 text-xs font-bold text-[var(--accent-primary)]">
+          <Link href="/privacy" onClick={onClose} className="inline-flex min-h-11 items-center px-3">
+            Privacy policy
+          </Link>
+          <Link href="/terms" onClick={onClose} className="inline-flex min-h-11 items-center px-3">
+            Terms of use
+          </Link>
+        </p>
       </div>
     </div>
   );

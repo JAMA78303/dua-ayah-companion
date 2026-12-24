@@ -12,7 +12,7 @@ import {
 } from "@/lib/push/reminders";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-// Runs hourly via Vercel Cron (vercel.json). Vercel sends `Authorization: Bearer $CRON_SECRET`.
+// Called every hour by Supabase (migration 028), which sends `Authorization: Bearer $CRON_SECRET`.
 export const maxDuration = 60;
 
 interface SubscriptionRow {
