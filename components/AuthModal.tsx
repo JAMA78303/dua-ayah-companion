@@ -6,6 +6,7 @@ import { FormEvent, useState } from "react";
 
 import { AuthDivider, AuthError, AuthField, authPrimaryButton } from "@/components/auth/AuthParts";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
+import { GOOGLE_SIGN_IN } from "@/lib/content/site";
 import { createClient } from "@/lib/supabase/client";
 
 interface AuthModalProps {
@@ -103,8 +104,12 @@ export function AuthModal({ open, onClose, onSuccess }: AuthModalProps) {
           </Link>
         </form>
 
-        <AuthDivider />
-        <GoogleSignInButton nextPath={here} />
+        {GOOGLE_SIGN_IN ? (
+          <>
+            <AuthDivider />
+            <GoogleSignInButton nextPath={here} />
+          </>
+        ) : null}
 
         <p className="text-center text-sm text-[var(--text-secondary)]">
           {"New here? "}
