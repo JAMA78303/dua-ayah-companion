@@ -135,7 +135,7 @@ export function SaveButton({ contentKey, surah, ayahNumber, compact = false, ico
             : "min-h-11 rounded-full border border-[var(--border)] px-4 text-sm text-[var(--text-primary)] transition hover:bg-[var(--bg-subtle)] disabled:opacity-50"
         }
       >
-        {isSaved ? "♥ Saved" : "♡ Save"}
+        {isSaved ? "♥︎ Saved" : "♡ Save"}
       </button>
       )}
       {compact || icon ? null : (

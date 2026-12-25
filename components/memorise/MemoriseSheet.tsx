@@ -157,7 +157,7 @@ export function MemoriseSheet({ title, words, clip, onClose }: MemoriseSheetProp
               onClick={() => void play()}
               className="rounded-full bg-[var(--accent-primary)] px-5 py-2 text-sm font-semibold text-[var(--on-accent-text)]"
             >
-              {playing ? `⏸ Playing ${Math.min(played + 1, repeat)} of ${repeat}` : "▶ Listen on repeat"}
+              {playing ? `⏸︎ Playing ${Math.min(played + 1, repeat)} of ${repeat}` : "▶︎ Listen on repeat"}
             </button>
             <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
               Repeat

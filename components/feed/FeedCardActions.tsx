@@ -31,7 +31,7 @@ export function FeedCardActions({ href, openLabel, shareTitle, shareText, card, 
           onClick={() => setShareOpen(true)}
           className="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] min-h-11 px-4 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-primary)]"
         >
-          ↗ Share
+          ↗︎ Share
         </button>
       </div>
       <Link href={href} className="inline-flex min-h-11 items-center text-sm font-bold text-[var(--accent-primary)] underline-offset-4 hover:underline">

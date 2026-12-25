@@ -46,8 +46,9 @@ export default function Home() {
     <MixedFeedView />
   );
 
+  // Exactly the space between the header and the bottom bar (the layout's pb-20), so the page behind never scrolls.
   return (
-    <div className="relative min-h-dvh">
+    <div className="relative min-h-[calc(100dvh-var(--app-header-h)-5rem)]">
       <div
         className={`transition-opacity ease-out ${splashActive ? "opacity-0" : "opacity-100"}`}
         style={{ transitionDuration: `${SPLASH_TRANSITION_MS}ms` }}
@@ -57,7 +58,7 @@ export default function Home() {
 
       {splashActive ? (
         <main
-          className={`absolute inset-0 mx-auto flex min-h-dvh w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 px-6 text-center transition-opacity ease-out ${
+          className={`absolute inset-0 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 px-6 text-center transition-opacity ease-out ${
             splashPhase === "fading" ? "opacity-0" : "opacity-100"
           }`}
           style={{ transitionDuration: `${SPLASH_TRANSITION_MS}ms` }}
