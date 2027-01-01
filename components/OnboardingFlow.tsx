@@ -62,7 +62,7 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
   }[step];
 
   return (
-    <main className="mx-auto flex min-h-[calc(100dvh-var(--app-header-h)-4rem)] w-full max-w-md flex-1 flex-col px-5 pb-6 pt-5">
+    <main className="mx-auto flex min-h-[calc(100dvh-var(--app-header-h)-5rem)] w-full max-w-md flex-1 flex-col px-5 pb-6 pt-5">
       <div className="flex min-h-9 items-center justify-between">
         <div className="flex gap-1.5" aria-label={`Step ${index + 1} of ${steps.length}`} role="img">
           {steps.map((s, i) => (
@@ -79,9 +79,9 @@ export function OnboardingFlow({ onComplete, onSkip }: OnboardingFlowProps) {
         ) : null}
       </div>
 
-      <section className="flex flex-1 flex-col justify-center gap-6 py-8">
+      <section className="flex flex-1 flex-col justify-center gap-6 py-4">
         {step === "welcome" ? (
-          <div className="flex flex-col items-center gap-5 text-center">
+          <div className="flex flex-col items-center gap-4 text-center">
             <StarMark size={72} />
             <h1 className="font-playfair text-[40px] font-semibold leading-none text-[var(--text-primary)]">Companion</h1>
             <p dir="rtl" lang="ar" className="font-scheherazade text-[34px] leading-[1.8] text-[var(--text-arabic)]">

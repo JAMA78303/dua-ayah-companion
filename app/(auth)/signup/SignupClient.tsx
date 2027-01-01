@@ -8,6 +8,7 @@ import { LockKeyhole, Mail } from "lucide-react";
 
 import { AuthDivider, AuthError, AuthField, AuthHeading, AuthNote, AuthPrivacyLine, authPrimaryButton } from "@/components/auth/AuthParts";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
+import { GOOGLE_SIGN_IN } from "@/lib/content/site";
 import { createClient } from "@/lib/supabase/client";
 
 interface SignupClientProps {
@@ -120,8 +121,12 @@ export function SignupClient({ next }: SignupClientProps) {
         </button>
       </form>
 
-      <AuthDivider />
-      <GoogleSignInButton nextPath={next} />
+      {GOOGLE_SIGN_IN ? (
+        <>
+          <AuthDivider />
+          <GoogleSignInButton nextPath={next} />
+        </>
+      ) : null}
 
       <div className="mt-auto space-y-3 pt-6">
         <p className="text-center text-sm text-[var(--text-secondary)]">

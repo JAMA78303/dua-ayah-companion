@@ -210,7 +210,7 @@ export function MixedFeedView() {
     <>
       <div
         ref={containerRef}
-        className="fixed inset-x-0 bottom-16 top-[var(--app-header-h)] snap-y snap-mandatory overflow-y-auto overscroll-contain"
+        className="fixed inset-x-0 bottom-16 top-[var(--app-header-h)] snap-y snap-mandatory overflow-x-hidden overflow-y-auto overscroll-contain [touch-action:pan-y_pinch-zoom]"
       >
         {status === "loading" ? (
           <div className="flex h-full items-center justify-center">

@@ -37,6 +37,8 @@ To check it, run `SELECT private.send_reminders();`, wait a few seconds, then
 
 ## Google Cloud Console
 
+The Google button is hidden until `NEXT_PUBLIC_GOOGLE_SIGN_IN=on` is set. Turn on the provider in Supabase first.
+
 OAuth client **Authorised redirect URIs** must include Supabase’s Google handler (from Supabase docs) **and** your site callback if required by your flow. Also add **JavaScript origins** for:
 
 - `http://localhost:3000`

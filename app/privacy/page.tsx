@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContactLine, LegalPage, LegalSection } from "@/components/legal/LegalPage";
+import { GOOGLE_SIGN_IN } from "@/lib/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy · Dua & Ayah Companion",
@@ -38,7 +39,9 @@ export default function PrivacyPage() {
       <LegalSection title="If you create an account">
         <p>We store:</p>
         <ul>
-          <li>your email address and a scrambled (hashed) form of your password; if you sign in with Google, the basic profile details Google shares, such as your name and email</li>
+          <li>your email address and a scrambled (hashed) form of your password
+            {GOOGLE_SIGN_IN ? "; if you sign in with Google, the basic profile details Google shares, such as your name and email" : null}
+          </li>
           <li>what you save, your journal entries, your personal duas and their reminders</li>
           <li>your theme and reciter</li>
           <li>your Supporter status, if you subscribe</li>
@@ -73,7 +76,9 @@ export default function PrivacyPage() {
             calculates prayer times and the qibla from your rounded location.</li>
           <li><strong>Open-Meteo</strong>{" "}
             finds a city or town when you search for one.</li>
-          <li><strong>Google</strong>, only if you choose to sign in with it.</li>
+          {GOOGLE_SIGN_IN ? (
+            <li><strong>Google</strong>, only if you choose to sign in with it.</li>
+          ) : null}
         </ul>
         <p>
           When your device contacts one of these directly, that service sees your IP address. Some of them may process data outside your
